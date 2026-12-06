@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RelyPods — Practical Modular Spaces &amp; Custom Industrial Fabrication</title>
-  <meta name="description" content="Operating under RelyPearl and building on the container sales and branding expertise of RelyStudio, RelyPods is a dedicated provider of shipping containers, modular structures, and custom steel fabrication.">
+  <meta name="description" content="Building on the container sales and branding expertise of RelyStudio, RelyPods is a dedicated provider of shipping containers, modular structures, and custom steel fabrication.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
   <!-- Top Utility Lineage Bar -->
   <div class="lineage-bar">
     <div class="container lineage-inner">
-      <span>Operating under RelyPearl with RelyStudio container sales and branding expertise</span>
+      <span>RelyPods — Built on RelyStudio container sales and modular branding expertise</span>
       <span class="triad-mark" aria-hidden="true">
         <span class="t-ochre"></span>
         <span class="t-moss"></span>
@@ -29,7 +29,7 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="RelyPods home">
-        <img src="./Logo.png" alt="RelyPods logo" class="brand-logo" width="168" height="90">
+        <img src="./assets/images/logo-navbar-light.png" alt="RelyPods logo" class="brand-logo" width="168" height="90">
       </a>
 
       <button
@@ -47,23 +47,74 @@
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
         <a href="index.html" class="is-current">Home</a>
         <a href="#about">About Us</a>
-        <a href="#services">Our Services</a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-head">
+            <a href="#services" class="nav-dropdown-trigger">Our Services</a>
+            <button type="button" class="nav-subtoggle" aria-expanded="false" aria-label="Show services menu">
+              <span class="nav-caret" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="services-megamenu" aria-label="RelyPods solutions showcase">
+            <div class="mega-header">
+              <span>Complete Container, Modular &amp; Steel Solutions</span>
+              <a href="#services">View all 7 divisions</a>
+            </div>
+            <div class="mega-grid">
+              <a href="containers.html" class="mega-item">
+                <img src="./assets/images/container-20ft.jpg" alt="Shipping Containers">
+                <div class="mega-item-body">
+                  <strong>Shipping Containers</strong>
+                  <span>New &amp; used 20FT GP, 40FT GP, 40FT HC, Reefers &amp; Specialised units</span>
+                </div>
+              </a>
+              <a href="custom-cabins.html" class="mega-item">
+                <img src="./assets/images/converted-pod.jpg" alt="Custom Containers and Acoustic Cabins">
+                <div class="mega-item-body">
+                  <strong>Custom Containers &amp; Cabins</strong>
+                  <span>Site offices, shops, cafes, homes &amp; soundproof acoustic cabins</span>
+                </div>
+              </a>
+              <a href="modular-homes.html" class="mega-item">
+                <img src="./assets/images/capsule-house.jpg" alt="Capsule and A-Frame Homes">
+                <div class="mega-item-body">
+                  <strong>Capsule &amp; A-Frame Homes</strong>
+                  <span>Resorts, eco-tourism, farm stays &amp; holiday retreats</span>
+                </div>
+              </a>
+              <a href="steel-structures.html" class="mega-item">
+                <img src="./assets/images/warehouse-shed.jpg" alt="Warehouses and Steel Fabrication">
+                <div class="mega-item-body">
+                  <strong>Warehouses &amp; Steel Works</strong>
+                  <span>Industrial sheds, commercial storage, pergolas &amp; custom roofing</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
         <a href="#contact" class="btn btn-ochre nav-cta">Contact Us</a>
       </nav>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Rich Architectural Hero -->
+    <!-- Rich Full-Background Hero with Container Transition -->
     <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-slideshow" id="hero-slideshow" aria-hidden="true">
+        <div class="hero-slide is-active" style="background-image: url('./assets/images/container-20ft.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('./assets/images/container-40hc.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('./assets/images/container-reefer.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('./assets/images/converted-pod.jpg');"></div>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-backdrop-grid" aria-hidden="true"></div>
+
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hero-badge">
             <span class="badge-bars" aria-hidden="true">
               <i class="b-ochre"></i><i class="b-moss"></i><i class="b-white"></i>
             </span>
-            <span>Shipping Containers, Modular Builds &amp; Steel Fabrication</span>
+            <span>New &amp; Used 20FT / 40FT Containers, Reefers &amp; Modular Builds</span>
           </div>
 
           <h1 id="hero-heading">
@@ -81,44 +132,41 @@
 
           <div class="hero-highlights">
             <a href="containers.html" class="highlight-link">
-              <strong>Container Sales</strong>
-              <span>20FT GP, 40FT HC, Reefers</span>
+              <strong>New &amp; Used Sales</strong>
+              <span>20FT GP, 40FT GP, 40FT HC</span>
+            </a>
+            <a href="containers.html" class="highlight-link">
+              <strong>Reefer &amp; Specialised</strong>
+              <span>20FT &amp; 40FT Cold-Chain Units</span>
             </a>
             <a href="modular-homes.html" class="highlight-link">
-              <strong>Modular Living</strong>
-              <span>Capsule &amp; A-Frame Houses</span>
-            </a>
-            <a href="steel-structures.html" class="highlight-link">
-              <strong>Industrial Steel</strong>
-              <span>Warehouses, Sheds &amp; Pergolas</span>
+              <strong>Modular &amp; Steel</strong>
+              <span>Capsules, A-Frames &amp; Sheds</span>
             </a>
           </div>
         </div>
 
-        <!-- Hero Showcase Photo + Desktop-Only Feature Inset Card -->
+        <!-- Lower-Right Active Container Slide Spotlight & Controls -->
         <div class="hero-visual">
-          <figure class="hero-photo-main">
-            <img
-              src="./assets/images/converted-pod.jpg"
-              alt="Custom-converted dark teal shipping container pod with open hydraulic awning"
-              width="960"
-              height="540"
-            >
-            <figcaption>Custom Container Fabrication — Commercial &amp; Workspace Conversions</figcaption>
-          </figure>
-
-          <a href="modular-homes.html" class="hero-feature-card">
-            <img
-              src="./assets/images/capsule-house.jpg"
-              alt="Modern prefabricated capsule house built for quick installation"
-              width="640"
-              height="360"
-            >
-            <div class="hero-feature-body">
-              <strong>End-to-End Customization</strong>
-              <span>Bespoke container conversions, capsule houses, and industrial structures.</span>
+          <div class="hero-slide-card" aria-live="polite">
+            <div class="slide-card-meta">
+              <span class="slide-grade-pill" id="hero-slide-grade">New &amp; Used Available</span>
+              <span class="slide-size-pill" id="hero-slide-size">20FT GP</span>
             </div>
-          </a>
+            <h2 id="hero-slide-title">20FT General Purpose Shipping Container</h2>
+            <p id="hero-slide-desc">
+              High-grade new and used 20FT containers ready for storage, logistics, and commercial use.
+            </p>
+            <div class="slide-card-footer">
+              <div class="slide-dots" role="tablist" aria-label="Choose featured container">
+                <button type="button" class="slide-dot is-active" role="tab" aria-selected="true" data-slide="0">20FT</button>
+                <button type="button" class="slide-dot" role="tab" aria-selected="false" data-slide="1">40FT</button>
+                <button type="button" class="slide-dot" role="tab" aria-selected="false" data-slide="2">Reefer</button>
+                <button type="button" class="slide-dot" role="tab" aria-selected="false" data-slide="3">Custom</button>
+              </div>
+              <a href="containers.html" class="slide-view-link" id="hero-slide-link">View inventory</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -285,6 +333,78 @@
       </div>
     </section>
 
+    <!-- Dedicated 3D Container Pick-and-Place Animation Section -->
+    <section class="stack-3d-section" id="modular-3d" aria-labelledby="stack-3d-heading">
+      <div class="container stack-3d-layout">
+        <div class="stack-3d-copy">
+          <h2 id="stack-3d-heading">Scalable Modular Container Structures</h2>
+          <p>
+            New and used 20FT and 40FT shipping containers, custom conversions, and modular structures engineered for structural durability, functional design, and timely delivery.
+          </p>
+          <p class="stack-3d-status" id="stack-3d-status">Crane moving to right staging bay</p>
+
+          <div class="stack-3d-controls">
+            <button type="button" class="btn btn-primary" id="btn-3d-toggle" aria-pressed="true">Pause animation</button>
+            <button type="button" class="btn btn-secondary" id="btn-3d-reset">Reset 3D angle</button>
+          </div>
+          <p class="stack-3d-hint">Drag anywhere inside the 3D stage to inspect all sides.</p>
+        </div>
+
+        <div class="viewport-3d" id="viewport-3d" tabindex="0" aria-label="Interactive 3D container pick and place stacking scene">
+          <div class="scene-3d" id="scene-3d">
+            <div class="yard-floor-3d">
+              <span class="pad-3d pad-left"></span>
+              <span class="pad-3d pad-center"></span>
+              <span class="pad-3d pad-right"></span>
+            </div>
+
+            <div class="gantry-3d">
+              <div class="gantry-beam-3d"></div>
+              <div class="gantry-leg-3d leg-left"></div>
+              <div class="gantry-leg-3d leg-right"></div>
+            </div>
+
+            <div class="crane-head-3d" id="crane-head-3d">
+              <div class="trolley-3d"></div>
+              <div class="cable-3d cable-a" id="cable-3d-a"></div>
+              <div class="cable-3d cable-b" id="cable-3d-b"></div>
+              <div class="spreader-3d" id="spreader-3d"></div>
+            </div>
+
+            <!-- 3D Container 1: Harbour Teal Base -->
+            <div class="box-3d box-teal" id="box-teal-3d">
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-right"></div>
+              <div class="face face-left"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+
+            <!-- 3D Container 2: Industrial Ochre (Picked from Right -> Stacked Tier 2) -->
+            <div class="box-3d box-ochre" id="box-ochre-3d">
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-right"></div>
+              <div class="face face-left"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+
+            <!-- 3D Container 3: Olive Moss (Picked from Left -> Stacked Tier 3) -->
+            <div class="box-3d box-moss" id="box-moss-3d">
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-right"></div>
+              <div class="face face-left"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Why Choose RelyPods -->
     <section class="why-section" id="why-relypods" aria-labelledby="why-heading">
       <div class="container why-grid">
@@ -331,7 +451,7 @@
         <div class="about-statement">
           <h2 id="about-heading">About RelyPods</h2>
           <p>
-            Operating under RelyPearl and building on the container sales and branding expertise of RelyStudio, RelyPods is a dedicated provider of shipping containers, modular structures, and custom steel fabrication.
+            Building on the container sales and branding expertise of RelyStudio, RelyPods is a dedicated provider of shipping containers, modular structures, and custom steel fabrication.
           </p>
           <p>
             We combine practical engineering with functional design to deliver durable spaces for businesses, industries, and individuals—from single used shipping containers to modern capsule homes and large-scale industrial sheds.
@@ -424,9 +544,9 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="./Logo.png" alt="RelyPods" class="footer-logo" width="144" height="78">
+        <img src="./assets/images/logo-transparent.png" alt="RelyPods" class="footer-logo" width="144" height="78">
         <p>
-          Practical Modular Spaces &amp; Custom Industrial Fabrication. Operating under RelyPearl and building on the container sales and branding expertise of RelyStudio.
+          Practical Modular Spaces &amp; Custom Industrial Fabrication. RelyPods builds on the container sales and branding expertise of RelyStudio.
         </p>
       </div>
 
