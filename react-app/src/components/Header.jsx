@@ -12,7 +12,6 @@ const SERVICE_PATHS = [
 
 export default function Header() {
   const { pathname } = useLocation();
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
@@ -28,19 +27,6 @@ export default function Header() {
     setIsNavOpen(false);
     setIsDropdownOpen(false);
   }
-
-  useEffect(() => {
-    function updateHeaderScroll() {
-      setIsScrolled(window.scrollY > 36);
-    }
-
-    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
-    updateHeaderScroll();
-
-    return () => {
-      window.removeEventListener('scroll', updateHeaderScroll);
-    };
-  }, []);
 
   useEffect(() => {
     function handleDocumentClick(event) {
@@ -82,7 +68,7 @@ export default function Header() {
   }
 
   return (
-    <header ref={headerRef} className={`site-header${isScrolled ? ' is-scrolled' : ''}`} id="top">
+    <header ref={headerRef} className="site-header" id="top">
       <div className="container header-inner">
         <Link className="brand" to="/" aria-label="RelyPods home" onClick={closeNavDrawer}>
           <img
