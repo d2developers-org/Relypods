@@ -1,6 +1,6 @@
 /* ==========================================================================
    RelyPods Shared Interactive Controller
-   Works across index.html and all 4 combined solution pages.
+   Content aligned strictly with relypods content.docx
    ========================================================================== */
 
 (() => {
@@ -8,127 +8,151 @@
 
   const CATEGORIES = {
     shipping: {
-      badge: "Division A",
+      badge: "New & Used Containers",
       title: "Shipping Container Sales",
       description:
-        "High-grade new and used shipping containers for storage, logistics, and commercial use.",
-      image: "./assets/images/container-yard.jpg",
-      imageAlt: "Stacked new ISO shipping containers in deep teal, olive moss, and industrial ochre",
+        "We supply high-grade new (one-trip) and inspected used shipping containers engineered for dependable on-site storage, freight and supply chain logistics, and commercial applications.",
+      image: "./assets/images/container-20ft.jpg",
+      imageAlt: "20ft and 40ft Shipping Container Sales",
       cropTruss: false,
-      pageUrl: "containers.html",
+      pageUrl: "shipping-containers.html",
       specs: [
         {
-          label: "Standard & High Cube",
-          text: "20FT GP, 40FT GP, and 40FT High Cube (HC) containers."
+          label: "20ft General Purpose (GP)",
+          text: "External: 20'0\" × 8'0\" × 8'6\" | Capacity: ~33.2 m³ (1,172 cu ft)"
         },
         {
-          label: "Temperature-Controlled",
-          text: "20FT & 40FT Refrigerated (Reefer) containers."
+          label: "40ft General Purpose (GP)",
+          text: "External: 40'0\" × 8'0\" × 8'6\" | Capacity: ~67.7 m³ (2,390 cu ft)"
         },
         {
-          label: "Specialised Units",
-          text: "Flat Rack, Open Top, and custom-sourced containers."
+          label: "40ft High Cube (HC)",
+          text: "External: 40'0\" × 8'0\" × 9'6\" | Capacity: ~76.4 m³ (2,700 cu ft)"
+        }
+      ]
+    },
+
+    reefer: {
+      badge: "Cold Storage & Logistics",
+      title: "Reefer Containers",
+      description:
+        "New (one-trip) and inspected used refrigerated containers engineered for temperature-controlled storage, perishable freight logistics, and commercial cold-chain applications.",
+      image: "./assets/images/container-reefer.jpg",
+      imageAlt: "Refrigerated Reefer Containers",
+      cropTruss: false,
+      pageUrl: "reefer-containers.html",
+      specs: [
+        {
+          label: "20ft Reefer Container",
+          text: "Internal: ~17'10\" × 7'6\" × 7'5\" | Capacity: ~28.3 m³ (1,000 cu ft)"
+        },
+        {
+          label: "40ft Reefer Container",
+          text: "Internal: ~37'11\" × 7'6\" × 7'5\" | Capacity: ~59.3 m³ (2,094 cu ft)"
+        },
+        {
+          label: "40ft High Cube (HC) Reefer",
+          text: "Internal: ~37'11\" × 7'6\" × 8'5\" | Capacity: ~67.5 m³ (2,384 cu ft)"
+        }
+      ]
+    },
+
+    specialized: {
+      badge: "Oversized & Bulk Freight",
+      title: "Specialized Containers",
+      description:
+        "Built for oversized, top-loaded, and bulk liquid freight, plus custom-sourced containers.",
+      image: "./assets/images/container-specialised.jpg",
+      imageAlt: "Specialized Open Top and Flat Rack Containers",
+      cropTruss: false,
+      pageUrl: "specialized-containers.html",
+      specs: [
+        {
+          label: "Open Top",
+          text: "Removable tarpaulin or hard roof for fast overhead crane loading of tall cargo."
+        },
+        {
+          label: "Flat Rack",
+          text: "Heavy-duty frame with collapsible or fixed ends for machinery, vehicles, and oversized loads."
+        },
+        {
+          label: "Tank",
+          text: "ISO-frame bulk liquid vessels for safe transport of liquids, chemicals, and food-grade fluids."
         }
       ]
     },
 
     fabrication: {
-      badge: "Division B",
+      badge: "Commercial, Industrial & Modular",
       title: "Custom Container Fabrication",
       description:
-        "We convert standard shipping containers into ready-to-use, functional spaces.",
+        "We transform standard and high-cube shipping containers into durable, turnkey structures tailored to your exact functional and aesthetic requirements.",
       image: "./assets/images/converted-pod.jpg",
-      imageAlt: "Converted dark teal shipping container pod with open hydraulic awning",
+      imageAlt: "Custom Container Fabrication pod",
       cropTruss: false,
-      pageUrl: "custom-cabins.html",
+      pageUrl: "services.html#custom-fabrication",
       specs: [
         {
-          label: "Workspaces",
-          text: "Portable site offices, office containers, and security cabins."
+          label: "Site Offices, Cabins & Control Rooms",
+          text: "Climate-ready workspaces with insulated walls, acoustic comfort, and power distribution."
         },
         {
-          label: "Commercial & Living",
-          text: "Container shops, cafes, homes, and custom-modified units."
+          label: "Retail Kiosks, Cafes & Pop-Up Spaces",
+          text: "Commercial shells with serving hatches, custom cladding, lighting, and brand-ready exteriors."
+        },
+        {
+          label: "Workshops, Labs & Modular Living",
+          text: "Operational bays, staff quarters, restrooms, and compact housing pods."
         }
       ]
     },
 
     capsule: {
-      badge: "Division C",
+      badge: "Fast Installation",
       title: "Capsule Houses",
       description:
-        "Modern, space-efficient imported and in-house manufactured capsule homes built for quick installation.",
+        "Sleek, prefabricated living and workspace pods designed for fast installation and smart space efficiency.",
       image: "./assets/images/capsule-house.jpg",
-      imageAlt: "Modern prefabricated capsule house with panoramic wraparound glass",
+      imageAlt: "Prefabricated Capsule House",
       cropTruss: false,
-      pageUrl: "modular-homes.html",
+      pageUrl: "capsule-houses.html",
       specs: [
         {
-          label: "Ideal For",
-          text: "Resorts, eco-tourism, farm stays, weekend retreats, and private properties."
-        }
-      ]
-    },
-
-    acoustic: {
-      badge: "Division D",
-      title: "Specialised & Acoustic Cabins",
-      description:
-        "Purpose-built modular enclosures engineered for specific commercial and utility needs.",
-      image: "./assets/images/acoustic-cabin.jpg",
-      imageAlt: "Soundproof modular acoustic cabin with timber-slat interior",
-      cropTruss: false,
-      pageUrl: "custom-cabins.html",
-      specs: [
+          label: "Eco-Resorts & Glamping",
+          text: "Standout staycation units with panoramic views and minimal site disruption."
+        },
         {
-          label: "Options",
-          text: "Soundproof / acoustic cabins, sound boxes, and custom utility cabins."
-        }
-      ]
-    },
-
-    aframe: {
-      badge: "Division E",
-      title: "A-Frame Houses",
-      description:
-        "Striking, architectural A-frame modular homes designed for holiday stays, boutique resorts, and scenic private properties.",
-      image: "./assets/images/aframe-house.jpg",
-      imageAlt: "Architectural A-frame modular house with dark steel roof and glazed gable",
-      cropTruss: false,
-      pageUrl: "modular-homes.html",
-      specs: []
-    },
-
-    warehouse: {
-      badge: "Division F",
-      title: "Warehouses & Industrial Sheds",
-      description:
-        "Heavy-duty prefabricated industrial and commercial structures built for scale and durability.",
-      image: "./assets/images/warehouse-shed.jpg",
-      imageAlt: "Heavy-duty prefabricated industrial warehouse and steel shed",
-      cropTruss: false,
-      pageUrl: "steel-structures.html",
-      specs: [
+          label: "Compact Homes & Guest Suites",
+          text: "Insulated, move-in-ready living spaces for plots, farms, or backyard expansion."
+        },
         {
-          label: "Solutions",
-          text: "Warehouse construction, industrial sheds, commercial storage structures, and custom steel roofing."
+          label: "Private Studios & Remote Offices",
+          text: "Quiet, self-contained workspaces built for quick placement."
         }
       ]
     },
 
     steel: {
-      badge: "Division G",
-      title: "Custom Steel Fabrication",
+      badge: "Structural & Architectural Steel",
+      title: "Steel Fabrication",
       description:
-        "Precision structural and architectural steel works for residential, commercial, and industrial projects.",
+        "Custom Steel Fabrication for A-Frame Houses, Warehouses & Industrial Sheds, Steel Pergolas, Structural Frameworks, Roofing Structures, and Custom Metal Fabrication.",
       image: "./assets/images/warehouse-shed.jpg",
-      imageAlt: "Exposed structural steel roof truss and custom metal canopy framework",
-      cropTruss: true,
-      pageUrl: "steel-structures.html",
+      imageAlt: "Warehouses, Industrial Sheds and Steel Fabrication",
+      cropTruss: false,
+      pageUrl: "steel-fabrication.html",
       specs: [
         {
-          label: "Capabilities",
-          text: "Steel pergolas, structural frameworks, roofing structures, and custom metal fabrication."
+          label: "A-Frame Houses & Architectural Homes",
+          text: "Precision steel framing for modern A-frame cabins, villas, and resort stays."
+        },
+        {
+          label: "Warehouses & Industrial Sheds",
+          text: "Durable steel sheds, logistics storage bays, factory extensions, and clear-span structures."
+        },
+        {
+          label: "Pergolas, Frameworks & Roofing",
+          text: "Steel pergolas, structural frameworks, roofing structures, and bespoke metal assemblies."
         }
       ]
     }
@@ -140,7 +164,7 @@
   const navDropdown = document.querySelector(".nav-dropdown");
   const navSubtoggle = document.querySelector(".nav-subtoggle");
 
-  // 1. Scroll-Minimize Navbar Animation & Mobile Hamburger Drawer
+  // 1. Scroll-Minimize Navbar Animation & Hamburger Drawer
   function updateHeaderScroll() {
     if (!siteHeader) return;
     siteHeader.classList.toggle("is-scrolled", window.scrollY > 36);
@@ -149,7 +173,7 @@
   window.addEventListener("scroll", updateHeaderScroll, { passive: true });
   updateHeaderScroll();
 
-  function closeMobileNav() {
+  function closeNavDrawer() {
     if (primaryNav && navToggle) {
       primaryNav.classList.remove("is-open");
       navToggle.setAttribute("aria-expanded", "false");
@@ -171,7 +195,7 @@
     });
 
     primaryNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMobileNav);
+      link.addEventListener("click", closeNavDrawer);
     });
   }
 
@@ -184,7 +208,7 @@
 
     document.addEventListener("click", (event) => {
       if (siteHeader && !siteHeader.contains(event.target)) {
-        closeMobileNav();
+        closeNavDrawer();
       } else if (!navDropdown.contains(event.target)) {
         navDropdown.classList.remove("is-open");
         navSubtoggle.setAttribute("aria-expanded", "false");
@@ -193,44 +217,44 @@
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
-        closeMobileNav();
+        closeNavDrawer();
       }
     });
   }
 
-  // 1b. Home Hero Full-Background Container Slideshow
+  // 2. Home Hero Full-Background Container Slideshow
   const HERO_SLIDES = [
     {
-      grade: "New & Used Available",
-      size: "20FT GP",
-      title: "20FT General Purpose Shipping Container",
-      desc: "High-grade new and used 20FT containers ready for storage, logistics, and commercial use.",
-      href: "containers.html",
-      linkText: "View inventory"
+      grade: "New & Used",
+      size: "20ft GP",
+      title: "20ft General Purpose (GP)",
+      desc: "Ideal for tight sites, dense cargo, and secure storage.",
+      href: "shipping-containers.html",
+      linkText: "View Shipping Container Sales"
     },
     {
-      grade: "New & Used Available",
-      size: "40FT GP & 40FT HC",
-      title: "40FT Standard & High Cube Containers",
-      desc: "Full-length 40FT GP and extra-height 40FT High Cube (HC) containers in new and used grades.",
-      href: "containers.html",
-      linkText: "View 40FT options"
+      grade: "New & Used",
+      size: "40ft GP & 40ft HC",
+      title: "40ft GP & 40ft High Cube (HC)",
+      desc: "Extra vertical clearance for tall cargo, racking, or commercial conversions.",
+      href: "shipping-containers.html",
+      linkText: "View 40ft Dimensions"
     },
     {
-      grade: "Temperature-Controlled — New & Used",
-      size: "20FT & 40FT Reefer",
-      title: "Refrigerated (Reefer) Shipping Containers",
-      desc: "20FT & 40FT temperature-controlled Reefer containers built for cold-chain and commercial storage.",
-      href: "containers.html",
-      linkText: "View Reefer units"
+      grade: "New & Used",
+      size: "20ft & 40ft Reefer",
+      title: "Reefer Containers",
+      desc: "Temperature-controlled storage, perishable freight logistics, and cold-chain applications.",
+      href: "reefer-containers.html",
+      linkText: "View Reefer Containers"
     },
     {
       grade: "Custom Fabrication",
-      size: "20FT & 40FT Pods",
-      title: "Converted Container Cafes, Offices & Homes",
-      desc: "Standard shipping containers converted into portable site offices, cafes, shops, and homes.",
-      href: "custom-cabins.html",
-      linkText: "View custom builds"
+      size: "20ft & 40ft Units",
+      title: "Custom Container Fabrication",
+      desc: "Turnkey structures for site offices, retail kiosks, cafes, workshops, and modular living.",
+      href: "services.html#custom-fabrication",
+      linkText: "View Custom Fabrication"
     }
   ];
 
@@ -294,7 +318,262 @@
     startSlideTimer();
   }
 
-  // 2. Home Page Category Switcher
+  // 3. 2D Architectural SVG Crane Pick-and-Place Animation (No 3D Scroll)
+  const craneStatusEl = document.getElementById("crane-status");
+  const craneToggleBtn = document.getElementById("btn-crane-toggle");
+  const trolleyEl = document.getElementById("crane-trolley");
+  const spreaderEl = document.getElementById("crane-spreader");
+  const cableLeftEl = document.getElementById("crane-cable-left");
+  const cableRightEl = document.getElementById("crane-cable-right");
+  const lockLeftEl = document.getElementById("lock-left");
+  const lockRightEl = document.getElementById("lock-right");
+  const ochreEl = document.getElementById("crane-unit-ochre");
+  const mossEl = document.getElementById("crane-unit-moss");
+
+  if (trolleyEl && spreaderEl && ochreEl && mossEl) {
+    const X_LEFT = 40;
+    const X_CENTER = 244;
+    const X_RIGHT = 448;
+    const Y_GROUND = 272;
+    const Y_TIER2 = 196;
+    const Y_TIER3 = 120;
+
+    const SPREADER_CLEAR = 66;
+    const SPREADER_CARRY = 84;
+    const SPREADER_GROUND = 261;
+    const SPREADER_TIER2 = 185;
+    const SPREADER_TIER3 = 109;
+    const CYCLE_MS = 14800;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let craneRunning = !reducedMotion;
+    let elapsedMs = 0;
+    let lastFrameTime = null;
+    let rafId = null;
+
+    function easeInOut(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function computeCraneState(ms) {
+      const t = (ms % CYCLE_MS) / 1000;
+      let trolleyX = X_CENTER;
+      let spreaderY = SPREADER_CLEAR;
+      let ochreX = X_RIGHT;
+      let ochreY = Y_GROUND;
+      let mossX = X_LEFT;
+      let mossY = Y_GROUND;
+      let ochreOpacity = 1;
+      let mossOpacity = 1;
+      let locked = false;
+      let label = "Crane moving to right staging bay";
+
+      if (t < 1.2) {
+        const p = easeInOut(t / 1.2);
+        trolleyX = lerp(X_CENTER, X_RIGHT, p);
+        label = "Crane moving to right staging bay";
+      } else if (t < 2.2) {
+        const p = easeInOut((t - 1.2) / 1.0);
+        trolleyX = X_RIGHT;
+        spreaderY = lerp(SPREADER_CLEAR, SPREADER_GROUND, p);
+        label = "Lowering spreader onto container";
+      } else if (t < 2.6) {
+        trolleyX = X_RIGHT;
+        spreaderY = SPREADER_GROUND;
+        locked = true;
+        label = "Engaging corner twist-locks";
+      } else if (t < 3.7) {
+        const p = easeInOut((t - 2.6) / 1.1);
+        trolleyX = X_RIGHT;
+        spreaderY = lerp(SPREADER_GROUND, SPREADER_CARRY, p);
+        ochreY = spreaderY + 11;
+        locked = true;
+        label = "Lifting container from right bay";
+      } else if (t < 5.0) {
+        const p = easeInOut((t - 3.7) / 1.3);
+        trolleyX = lerp(X_RIGHT, X_CENTER, p);
+        spreaderY = SPREADER_CARRY;
+        ochreX = trolleyX;
+        ochreY = spreaderY + 11;
+        locked = true;
+        label = "Traversing container to primary stack";
+      } else if (t < 6.0) {
+        const p = easeInOut((t - 5.0) / 1.0);
+        trolleyX = X_CENTER;
+        spreaderY = lerp(SPREADER_CARRY, SPREADER_TIER2, p);
+        ochreX = X_CENTER;
+        ochreY = spreaderY + 11;
+        locked = p < 0.92;
+        label = "Placing unit onto base container";
+      } else if (t < 6.7) {
+        const p = easeInOut((t - 6.0) / 0.7);
+        trolleyX = X_CENTER;
+        spreaderY = lerp(SPREADER_TIER2, SPREADER_CLEAR, p);
+        ochreX = X_CENTER;
+        ochreY = Y_TIER2;
+        label = "Moving trolley to left staging bay";
+      } else if (t < 7.9) {
+        const p = easeInOut((t - 6.7) / 1.2);
+        trolleyX = lerp(X_CENTER, X_LEFT, p);
+        ochreX = X_CENTER;
+        ochreY = Y_TIER2;
+        label = "Crane moving to left staging bay";
+      } else if (t < 8.9) {
+        const p = easeInOut((t - 7.9) / 1.0);
+        trolleyX = X_LEFT;
+        spreaderY = lerp(SPREADER_CLEAR, SPREADER_GROUND, p);
+        ochreX = X_CENTER;
+        ochreY = Y_TIER2;
+        label = "Lowering spreader onto container";
+      } else if (t < 9.3) {
+        trolleyX = X_LEFT;
+        spreaderY = SPREADER_GROUND;
+        ochreX = X_CENTER;
+        ochreY = Y_TIER2;
+        locked = true;
+        label = "Engaging corner twist-locks";
+      } else if (t < 10.4) {
+        const p = easeInOut((t - 9.3) / 1.1);
+        trolleyX = X_LEFT;
+        spreaderY = lerp(SPREADER_GROUND, SPREADER_CARRY, p);
+        ochreX = X_CENTER;
+        ochreY = Y_TIER2;
+        mossY = spreaderY + 11;
+        locked = true;
+        label = "Lifting container from left bay";
+      } else if (t < 11.7) {
+        const p = easeInOut((t - 10.4) / 1.3);
+        trolleyX = lerp(X_LEFT, X_CENTER, p);
+        spreaderY = SPREADER_CARRY;
+        ochreX = X_CENTER;
+        ochreY = Y_TIER2;
+        mossX = trolleyX;
+        mossY = spreaderY + 11;
+        locked = true;
+        label = "Traversing container over Tier 2";
+      } else if (t < 12.6) {
+        const p = easeInOut((t - 11.7) / 0.9);
+        trolleyX = X_CENTER;
+        spreaderY = lerp(SPREADER_CARRY, SPREADER_TIER3, p);
+        ochreX = X_CENTER;
+        ochreY = Y_TIER2;
+        mossX = X_CENTER;
+        mossY = spreaderY + 11;
+        locked = p < 0.92;
+        label = "Placing modular unit on top tier";
+      } else if (t < 13.3) {
+        const p = easeInOut((t - 12.6) / 0.7);
+        trolleyX = X_CENTER;
+        spreaderY = lerp(SPREADER_TIER3, SPREADER_CLEAR, p);
+        ochreX = X_CENTER;
+        ochreY = Y_TIER2;
+        mossX = X_CENTER;
+        mossY = Y_TIER3;
+        label = "Modular container stack complete";
+      } else if (t < 14.2) {
+        trolleyX = X_CENTER;
+        spreaderY = SPREADER_CLEAR;
+        ochreX = X_CENTER;
+        ochreY = Y_TIER2;
+        mossX = X_CENTER;
+        mossY = Y_TIER3;
+        label = "Modular container stack complete";
+      } else {
+        const p = (t - 14.2) / 0.6;
+        trolleyX = X_CENTER;
+        spreaderY = SPREADER_CLEAR;
+        if (p < 0.5) {
+          const fadeOut = 1 - p * 2;
+          ochreX = X_CENTER;
+          ochreY = Y_TIER2;
+          mossX = X_CENTER;
+          mossY = Y_TIER3;
+          ochreOpacity = fadeOut;
+          mossOpacity = fadeOut;
+        } else {
+          const fadeIn = (p - 0.5) * 2;
+          ochreX = X_RIGHT;
+          ochreY = Y_GROUND;
+          mossX = X_LEFT;
+          mossY = Y_GROUND;
+          ochreOpacity = fadeIn;
+          mossOpacity = fadeIn;
+        }
+        label = "Staging next modular units";
+      }
+
+      return { trolleyX, spreaderY, ochreX, ochreY, mossX, mossY, ochreOpacity, mossOpacity, locked, label };
+    }
+
+    function applyCraneState(state) {
+      trolleyEl.setAttribute("transform", `translate(${state.trolleyX.toFixed(1)}, 0)`);
+      spreaderEl.setAttribute("transform", `translate(0, ${state.spreaderY.toFixed(1)})`);
+
+      if (cableLeftEl && cableRightEl) {
+        cableLeftEl.setAttribute("y2", state.spreaderY.toFixed(1));
+        cableRightEl.setAttribute("y2", state.spreaderY.toFixed(1));
+      }
+
+      const lockColor = state.locked ? "#24B47E" : "#C79A00";
+      if (lockLeftEl) lockLeftEl.setAttribute("fill", lockColor);
+      if (lockRightEl) lockRightEl.setAttribute("fill", lockColor);
+
+      ochreEl.setAttribute("transform", `translate(${state.ochreX.toFixed(1)}, ${state.ochreY.toFixed(1)})`);
+      ochreEl.setAttribute("opacity", state.ochreOpacity.toFixed(2));
+
+      mossEl.setAttribute("transform", `translate(${state.mossX.toFixed(1)}, ${state.mossY.toFixed(1)})`);
+      mossEl.setAttribute("opacity", state.mossOpacity.toFixed(2));
+
+      if (craneStatusEl) craneStatusEl.textContent = state.label;
+    }
+
+    function tickCrane(now) {
+      if (!craneRunning) {
+        lastFrameTime = null;
+        return;
+      }
+      if (lastFrameTime !== null) {
+        elapsedMs += Math.min(now - lastFrameTime, 80);
+      }
+      lastFrameTime = now;
+      applyCraneState(computeCraneState(elapsedMs));
+      rafId = window.requestAnimationFrame(tickCrane);
+    }
+
+    function updateCraneToggle() {
+      if (!craneToggleBtn) return;
+      craneToggleBtn.setAttribute("aria-pressed", String(craneRunning));
+      craneToggleBtn.textContent = craneRunning ? "Pause animation" : "Play animation";
+    }
+
+    if (craneToggleBtn) {
+      updateCraneToggle();
+      craneToggleBtn.addEventListener("click", () => {
+        craneRunning = !craneRunning;
+        updateCraneToggle();
+        if (craneRunning) {
+          lastFrameTime = null;
+          rafId = window.requestAnimationFrame(tickCrane);
+        } else if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      });
+    }
+
+    if (reducedMotion) {
+      applyCraneState(computeCraneState(13500));
+    } else {
+      applyCraneState(computeCraneState(0));
+      rafId = window.requestAnimationFrame(tickCrane);
+    }
+  }
+
+  // 4. Home Page Category Switcher (OUR SERVICES)
   const categoryButtons = document.querySelectorAll(".category-btn");
   const categoryStage = document.getElementById("category-stage");
   const categoryImage = document.getElementById("category-image");
@@ -304,30 +583,10 @@
   const categoryDescription = document.getElementById("category-description");
   const categorySpecs = document.getElementById("category-specs");
   const categoryPageLink = document.getElementById("category-page-link");
-  const categoryCta = document.getElementById("category-cta");
-
-  const serviceSelect = document.getElementById("service-select");
-  const gradeSelect = document.getElementById("grade-select");
-  const serviceChips = document.querySelectorAll(".service-chip");
-  const contactForm = document.getElementById("contact-form");
-  const formFeedback = document.getElementById("form-feedback");
-
-  let activeCategoryKey = "shipping";
-
-  function syncInquiryService(serviceTitle) {
-    if (serviceSelect) {
-      serviceSelect.value = serviceTitle;
-    }
-    serviceChips.forEach((chip) => {
-      chip.classList.toggle("is-selected", chip.dataset.chip === serviceTitle);
-    });
-  }
 
   function selectCategory(key, animate = true) {
     const item = CATEGORIES[key];
     if (!item) return;
-
-    activeCategoryKey = key;
 
     categoryButtons.forEach((btn) => {
       const isSelected = btn.dataset.category === key;
@@ -374,19 +633,10 @@
       });
     });
 
-    if (categoryCta) {
-      categoryCta.addEventListener("click", () => {
-        const current = CATEGORIES[activeCategoryKey];
-        if (current) {
-          syncInquiryService(current.title);
-        }
-      });
-    }
-
     selectCategory("shipping", false);
   }
 
-  // 3. Containers Page: New & Used Condition Filter
+  // 5. Shipping Containers Page: New / Used Grade Filter
   const conditionButtons = document.querySelectorAll(".condition-btn");
   const conditionSummary = document.getElementById("condition-summary");
   const gradeNewBadges = document.querySelectorAll(".grade-new");
@@ -411,342 +661,30 @@
         if (conditionSummary) {
           if (condition === "new") {
             conditionSummary.textContent =
-              "Showing New high-grade shipping containers across all sizes (20FT GP, 40FT GP, 40FT HC, Reefer, and Specialised units).";
+              "Showing New (one-trip) shipping containers. Standard ISO dimensions are nominal; actual measurements can vary slightly by manufacturer and build grade.";
           } else if (condition === "used") {
             conditionSummary.textContent =
-              "Showing inspected Used shipping containers across all sizes (20FT GP, 40FT GP, 40FT HC, Reefer, and Specialised units).";
+              "Showing inspected Used shipping containers. Standard ISO dimensions are nominal; actual measurements can vary slightly by manufacturer and build grade.";
           } else {
             conditionSummary.textContent =
-              "Showing all Standard, High Cube, Temperature-Controlled, and Specialised containers available in both New and Used grades.";
+              "Standard ISO dimensions are nominal; actual measurements can vary slightly by manufacturer and build grade.";
           }
-        }
-
-        if (gradeSelect) {
-          if (condition === "new") gradeSelect.value = "New";
-          else if (condition === "used") gradeSelect.value = "Used";
-          else gradeSelect.value = "Both New and Used";
         }
       });
     });
   }
 
-  // 4. Sub-Page Unit Quote Buttons -> Pre-fill Inquiry Form
-  document.querySelectorAll(".unit-quote-btn[data-unit]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const unit = btn.getAttribute("data-unit");
-      if (unit && serviceSelect) {
-        serviceSelect.value = unit;
-      }
-    });
-  });
-
-  // 5. Contact Service Chips & Dropdown Sync
-  serviceChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      syncInquiryService(chip.dataset.chip);
-    });
-  });
-
-  if (serviceSelect) {
-    serviceSelect.addEventListener("change", () => {
-      syncInquiryService(serviceSelect.value);
-    });
-  }
-
   // 6. Contact Form Demo Confirmation
+  const contactForm = document.getElementById("contact-form");
+  const formFeedback = document.getElementById("form-feedback");
+
   if (contactForm && formFeedback) {
     contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
       const formData = new FormData(contactForm);
       const name = (formData.get("name") || "").toString().trim();
       const service = (formData.get("service") || "").toString();
-      const grade = formData.get("grade") ? ` (${formData.get("grade")})` : "";
-      formFeedback.textContent = `Inquiry received for ${name || "your project"} — ${service}${grade}.`;
+      formFeedback.textContent = `Inquiry received for ${name || "your project"} — ${service}. Call 9500307824 for direct support.`;
     });
-  }
-
-  // 7. Dedicated 3D Container Pick-and-Place Animation & Drag Orbit
-  const viewport3d = document.getElementById("viewport-3d");
-  const scene3d = document.getElementById("scene-3d");
-  const status3d = document.getElementById("stack-3d-status");
-  const toggleBtn3d = document.getElementById("btn-3d-toggle");
-  const resetBtn3d = document.getElementById("btn-3d-reset");
-
-  const craneHead3d = document.getElementById("crane-head-3d");
-  const spreader3d = document.getElementById("spreader-3d");
-  const cableA = document.getElementById("cable-3d-a");
-  const cableB = document.getElementById("cable-3d-b");
-  const ochre3d = document.getElementById("box-ochre-3d");
-  const moss3d = document.getElementById("box-moss-3d");
-
-  if (viewport3d && scene3d) {
-    const X_LEFT = 18;
-    const X_CENTER = 172;
-    const X_RIGHT = 326;
-
-    const Y_GROUND = 202;
-    const Y_TIER2 = 140;
-    const Y_TIER3 = 78;
-
-    const SPREADER_CLEAR = 42;
-    const SPREADER_CARRY = 58;
-    const SPREADER_GROUND = 192;
-    const SPREADER_TIER2 = 130;
-    const SPREADER_TIER3 = 68;
-    const CYCLE_MS = 14400;
-
-    const reducedMotion3d = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let running3d = !reducedMotion3d;
-    let elapsed3d = 0;
-    let lastTimestamp3d = null;
-    let rafId3d = null;
-
-    const DEFAULT_ROT_X = -16;
-    const DEFAULT_ROT_Y = -24;
-    let rotX = DEFAULT_ROT_X;
-    let rotY = DEFAULT_ROT_Y;
-    let dragging = false;
-    let dragStartX = 0;
-    let dragStartY = 0;
-
-    function easeInOut(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
-
-    function lerp(a, b, t) {
-      return a + (b - a) * t;
-    }
-
-    function applySceneTransform() {
-      const scale = Math.min(1, Math.max(0.64, (viewport3d.clientWidth - 24) / 510));
-      scene3d.style.transform = `scale(${scale.toFixed(3)}) rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
-    }
-
-    function compute3DState(ms) {
-      const t = (ms % CYCLE_MS) / 1000;
-
-      let trolleyX = X_CENTER;
-      let spreaderY = SPREADER_CLEAR;
-      let ochreX = X_RIGHT;
-      let ochreY = Y_GROUND;
-      let mossX = X_LEFT;
-      let mossY = Y_GROUND;
-      let ochreOpacity = 1;
-      let mossOpacity = 1;
-      let label = "Crane moving to right staging bay";
-
-      if (t < 1.1) {
-        const p = easeInOut(t / 1.1);
-        trolleyX = lerp(X_CENTER, X_RIGHT, p);
-        label = "Crane moving to right staging bay";
-      } else if (t < 2.1) {
-        const p = easeInOut((t - 1.1) / 1.0);
-        trolleyX = X_RIGHT;
-        spreaderY = lerp(SPREADER_CLEAR, SPREADER_GROUND, p);
-        label = "Lowering spreader onto Ochre container";
-      } else if (t < 3.2) {
-        const p = easeInOut((t - 2.1) / 1.1);
-        trolleyX = X_RIGHT;
-        spreaderY = lerp(SPREADER_GROUND, SPREADER_CARRY, p);
-        ochreY = spreaderY + 10;
-        label = "Lifting Ochre container from right bay";
-      } else if (t < 4.5) {
-        const p = easeInOut((t - 3.2) / 1.3);
-        trolleyX = lerp(X_RIGHT, X_CENTER, p);
-        spreaderY = SPREADER_CARRY;
-        ochreX = trolleyX;
-        ochreY = spreaderY + 10;
-        label = "Moving Ochre container over Teal base";
-      } else if (t < 5.5) {
-        const p = easeInOut((t - 4.5) / 1.0);
-        trolleyX = X_CENTER;
-        spreaderY = lerp(SPREADER_CARRY, SPREADER_TIER2, p);
-        ochreX = X_CENTER;
-        ochreY = spreaderY + 10;
-        label = "Placing Tier 2 onto Harbour Teal base";
-      } else if (t < 6.2) {
-        const p = easeInOut((t - 5.5) / 0.7);
-        trolleyX = X_CENTER;
-        spreaderY = lerp(SPREADER_TIER2, SPREADER_CLEAR, p);
-        ochreX = X_CENTER;
-        ochreY = Y_TIER2;
-        label = "Tier 2 placed — moving to left bay";
-      } else if (t < 7.4) {
-        const p = easeInOut((t - 6.2) / 1.2);
-        trolleyX = lerp(X_CENTER, X_LEFT, p);
-        ochreX = X_CENTER;
-        ochreY = Y_TIER2;
-        label = "Crane moving to left staging bay";
-      } else if (t < 8.4) {
-        const p = easeInOut((t - 7.4) / 1.0);
-        trolleyX = X_LEFT;
-        spreaderY = lerp(SPREADER_CLEAR, SPREADER_GROUND, p);
-        ochreX = X_CENTER;
-        ochreY = Y_TIER2;
-        label = "Lowering spreader onto Olive Moss container";
-      } else if (t < 9.5) {
-        const p = easeInOut((t - 8.4) / 1.1);
-        trolleyX = X_LEFT;
-        spreaderY = lerp(SPREADER_GROUND, SPREADER_CARRY, p);
-        ochreX = X_CENTER;
-        ochreY = Y_TIER2;
-        mossY = spreaderY + 10;
-        label = "Lifting Olive Moss container from left bay";
-      } else if (t < 10.8) {
-        const p = easeInOut((t - 9.5) / 1.3);
-        trolleyX = lerp(X_LEFT, X_CENTER, p);
-        spreaderY = SPREADER_CARRY;
-        ochreX = X_CENTER;
-        ochreY = Y_TIER2;
-        mossX = trolleyX;
-        mossY = spreaderY + 10;
-        label = "Moving Olive Moss unit over Tier 2";
-      } else if (t < 11.7) {
-        const p = easeInOut((t - 10.8) / 0.9);
-        trolleyX = X_CENTER;
-        spreaderY = lerp(SPREADER_CARRY, SPREADER_TIER3, p);
-        ochreX = X_CENTER;
-        ochreY = Y_TIER2;
-        mossX = X_CENTER;
-        mossY = spreaderY + 10;
-        label = "Placing Tier 3 onto Ochre container";
-      } else if (t < 12.4) {
-        const p = easeInOut((t - 11.7) / 0.7);
-        trolleyX = X_CENTER;
-        spreaderY = lerp(SPREADER_TIER3, SPREADER_CLEAR, p);
-        ochreX = X_CENTER;
-        ochreY = Y_TIER2;
-        mossX = X_CENTER;
-        mossY = Y_TIER3;
-        label = "3-tier container stack complete";
-      } else if (t < 13.7) {
-        trolleyX = X_CENTER;
-        spreaderY = SPREADER_CLEAR;
-        ochreX = X_CENTER;
-        ochreY = Y_TIER2;
-        mossX = X_CENTER;
-        mossY = Y_TIER3;
-        label = "3-tier container stack complete";
-      } else {
-        const p = (t - 13.7) / 0.7;
-        trolleyX = X_CENTER;
-        spreaderY = SPREADER_CLEAR;
-        if (p < 0.5) {
-          const fade = 1 - p * 2;
-          ochreX = X_CENTER;
-          ochreY = Y_TIER2;
-          mossX = X_CENTER;
-          mossY = Y_TIER3;
-          ochreOpacity = fade;
-          mossOpacity = fade;
-        } else {
-          const fade = (p - 0.5) * 2;
-          ochreX = X_RIGHT;
-          ochreY = Y_GROUND;
-          mossX = X_LEFT;
-          mossY = Y_GROUND;
-          ochreOpacity = fade;
-          mossOpacity = fade;
-        }
-        label = "Staging next containers in side bays";
-      }
-
-      return { trolleyX, spreaderY, ochreX, ochreY, mossX, mossY, ochreOpacity, mossOpacity, label };
-    }
-
-    function render3DState(state) {
-      if (!craneHead3d || !spreader3d || !ochre3d || !moss3d) return;
-
-      craneHead3d.style.transform = `translateX(${state.trolleyX.toFixed(1)}px)`;
-      spreader3d.style.transform = `translateY(${state.spreaderY.toFixed(1)}px)`;
-
-      const cableHeight = `${Math.max(8, state.spreaderY - 30).toFixed(1)}px`;
-      if (cableA) cableA.style.height = cableHeight;
-      if (cableB) cableB.style.height = cableHeight;
-
-      ochre3d.style.transform = `translate3d(${state.ochreX.toFixed(1)}px, ${state.ochreY.toFixed(1)}px, 0px)`;
-      ochre3d.style.opacity = state.ochreOpacity.toFixed(2);
-
-      moss3d.style.transform = `translate3d(${state.mossX.toFixed(1)}px, ${state.mossY.toFixed(1)}px, 0px)`;
-      moss3d.style.opacity = state.mossOpacity.toFixed(2);
-
-      if (status3d) status3d.textContent = state.label;
-    }
-
-    function tick3D(now) {
-      if (!running3d) {
-        lastTimestamp3d = null;
-        return;
-      }
-      if (lastTimestamp3d !== null) {
-        elapsed3d += Math.min(now - lastTimestamp3d, 80);
-      }
-      lastTimestamp3d = now;
-      render3DState(compute3DState(elapsed3d));
-      rafId3d = window.requestAnimationFrame(tick3D);
-    }
-
-    function updateToggleButton() {
-      if (!toggleBtn3d) return;
-      toggleBtn3d.setAttribute("aria-pressed", String(running3d));
-      toggleBtn3d.textContent = running3d ? "Pause animation" : "Play animation";
-    }
-
-    if (toggleBtn3d) {
-      updateToggleButton();
-      toggleBtn3d.addEventListener("click", () => {
-        running3d = !running3d;
-        updateToggleButton();
-        if (running3d) {
-          lastTimestamp3d = null;
-          rafId3d = window.requestAnimationFrame(tick3D);
-        } else if (rafId3d !== null) {
-          window.cancelAnimationFrame(rafId3d);
-          rafId3d = null;
-        }
-      });
-    }
-
-    if (resetBtn3d) {
-      resetBtn3d.addEventListener("click", () => {
-        rotX = DEFAULT_ROT_X;
-        rotY = DEFAULT_ROT_Y;
-        applySceneTransform();
-      });
-    }
-
-    viewport3d.addEventListener("pointerdown", (event) => {
-      dragging = true;
-      dragStartX = event.clientX;
-      dragStartY = event.clientY;
-      viewport3d.setPointerCapture(event.pointerId);
-    });
-
-    viewport3d.addEventListener("pointermove", (event) => {
-      if (!dragging) return;
-      const dx = event.clientX - dragStartX;
-      const dy = event.clientY - dragStartY;
-      dragStartX = event.clientX;
-      dragStartY = event.clientY;
-      rotY = Math.max(-75, Math.min(75, rotY + dx * 0.45));
-      rotX = Math.max(-45, Math.min(10, rotX - dy * 0.35));
-      applySceneTransform();
-    });
-
-    const stopDrag = () => {
-      dragging = false;
-    };
-    viewport3d.addEventListener("pointerup", stopDrag);
-    viewport3d.addEventListener("pointercancel", stopDrag);
-
-    window.addEventListener("resize", applySceneTransform);
-    applySceneTransform();
-
-    if (reducedMotion3d) {
-      render3DState(compute3DState(13000));
-    } else {
-      render3DState(compute3DState(0));
-      rafId3d = window.requestAnimationFrame(tick3D);
-    }
   }
 })();
