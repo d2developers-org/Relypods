@@ -6,7 +6,7 @@ const SERVICE_OPTIONS = [
   'Shipping Container Sales',
   'Reefer Containers',
   'Specialized Containers',
-  'Custom Container Fabrication',
+  'Container Fabrication',
   'Capsule Houses',
   'Steel Fabrication',
 ];

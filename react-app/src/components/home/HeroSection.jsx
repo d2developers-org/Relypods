@@ -39,7 +39,7 @@ const HERO_SLIDES = [
   {
     grade: 'Custom Fabrication',
     size: '20ft & 40ft Units',
-    title: 'Custom Container Fabrication',
+    title: 'Container Fabrication',
     desc: 'Turnkey structures for site offices, retail kiosks, cafes, workshops, and modular living.',
     to: '/services#custom-fabrication',
     linkText: 'View Custom Fabrication',
@@ -104,7 +104,7 @@ export default function HeroSection() {
             <span>Modular Spaces. Industrial Solutions. Endless Possibilities.</span>
           </div>
 
-          <h1 id="hero-heading">Practical Modular Spaces &amp; Custom Industrial Fabrication</h1>
+          <h1 id="hero-heading">Modular Spaces &amp; Custom Industrial Fabrication</h1>
 
           <p className="hero-lead">
             RelyPods is a dedicated expansion brand under RelyPearl, building on the container sales and branding roots of RelyStudio. We deliver shipping containers, reefer units, specialised freight containers, capsule homes, I-capsules, and custom steel structures built for durability and fast deployment.

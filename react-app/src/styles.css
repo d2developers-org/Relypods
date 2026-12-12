@@ -286,9 +286,9 @@ textarea {
     background-color 180ms ease;
 }
 
-/* Our Services Hover Showcase Mega-Menu */
+/* Our Services Hover Category Strip (Desktop) */
 .nav-dropdown {
-  position: relative;
+  position: static;
 }
 
 .nav-dropdown-head {
@@ -323,119 +323,85 @@ textarea {
   transform: rotate(-135deg) translateY(-1px);
 }
 
-.services-megamenu {
+.services-subbar {
   position: absolute;
-  top: calc(100% + 16px);
-  right: -90px;
-  width: min(670px, 88vw);
-  background-color: var(--surface-white);
-  border: 1.5px solid var(--ink-harbour);
-  border-top: 3px solid var(--accent-ochre);
-  border-radius: var(--radius-panel);
-  box-shadow: 0 22px 48px rgba(3, 34, 34, 0.28);
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--surface-yard);
+  border-top: 1px solid rgba(4, 57, 57, 0.12);
+  border-bottom: 3px solid var(--accent-ochre);
+  box-shadow: 0 18px 36px rgba(3, 34, 34, 0.22);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px) scale(0.985);
-  transition: opacity 220ms var(--ease-architectural),
-    transform 240ms var(--ease-architectural),
-    visibility 220ms;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity 200ms var(--ease-architectural),
+    transform 220ms var(--ease-architectural),
+    visibility 200ms;
   z-index: 60;
 }
 
-.services-megamenu::before {
+.services-subbar::before {
   content: "";
   position: absolute;
-  top: -18px;
+  top: -22px;
   left: 0;
   right: 0;
-  height: 18px;
+  height: 22px;
 }
 
-.nav-dropdown:hover .services-megamenu,
-.nav-dropdown:focus-within .services-megamenu,
-.nav-dropdown.is-open .services-megamenu {
+.nav-dropdown:hover .services-subbar,
+.nav-dropdown:focus-within .services-subbar,
+.nav-dropdown.is-open .services-subbar {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
-.mega-header {
+.services-subbar-inner {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
-  padding: 0.65rem 1rem;
-  background-color: var(--ink-harbour);
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 0.82rem;
-  font-weight: 500;
+  justify-content: flex-end;
+  gap: 0.5rem 2rem;
+  padding-block: 0.75rem;
 }
 
-.mega-header a {
-  color: var(--accent-ochre-bright);
-  font-weight: 600;
+.services-subbar-inner a {
+  position: relative;
   text-decoration: none;
-  white-space: nowrap;
-}
-
-.mega-header a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.mega-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
-  padding: 0.85rem;
-}
-
-.mega-item {
-  display: grid;
-  grid-template-columns: 78px minmax(0, 1fr);
-  gap: 0.75rem;
-  align-items: center;
-  padding: 0.55rem;
-  background-color: var(--surface-white);
-  border: 1px solid var(--border-hairline);
-  border-left: 3px solid var(--ink-harbour);
-  border-radius: var(--radius-sharp);
-  text-decoration: none;
-  transition: background-color 160ms ease,
-    border-left-color 160ms ease,
-    transform 160ms var(--ease-architectural);
-}
-
-.mega-item:last-child:nth-child(odd) {
-  grid-column: span 2;
-}
-
-.mega-item:hover {
-  background-color: var(--surface-steel);
-  border-left-color: var(--accent-ochre);
-  transform: translateX(2px);
-}
-
-.mega-item img {
-  width: 78px;
-  height: 58px;
-  object-fit: cover;
-  border-radius: var(--radius-sharp);
-}
-
-.mega-item-body strong {
-  display: block;
   font-family: var(--font-display);
   font-size: 0.9rem;
+  font-weight: 600;
   color: var(--ink-harbour);
-  margin-bottom: 0.12rem;
+  padding-block: 0.2rem;
+  white-space: nowrap;
+  transition: color 160ms ease;
 }
 
-.mega-item-body span {
-  display: block;
-  font-size: 0.76rem;
-  line-height: 1.35;
-  color: var(--ink-muted);
+.services-subbar-inner a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--accent-ochre);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms var(--ease-architectural);
+}
+
+.services-subbar-inner a:hover,
+.services-subbar-inner a.is-current {
+  color: var(--ink-deep);
+}
+
+.services-subbar-inner a:hover::after,
+.services-subbar-inner a.is-current::after {
+  transform: scaleX(1);
 }
 
 .nav-toggle {
@@ -517,10 +483,10 @@ textarea {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(102deg,
-      rgba(3, 34, 34, 0.92) 0%,
-      rgba(4, 57, 57, 0.80) 48%,
-      rgba(3, 34, 34, 0.48) 100%);
+  background: linear-gradient(96deg,
+      rgba(3, 34, 34, 0.76) 0%,
+      rgba(4, 57, 57, 0.52) 44%,
+      rgba(3, 34, 34, 0.12) 100%);
 }
 
 .hero-backdrop-grid {
@@ -528,8 +494,8 @@ textarea {
   inset: 0;
   z-index: 2;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: 48px 48px;
   pointer-events: none;
 }
@@ -548,12 +514,13 @@ textarea {
   align-items: center;
   gap: 0.7rem;
   padding: 0.35rem 0.75rem;
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: rgba(3, 34, 34, 0.48);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-sharp);
   font-size: 0.86rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94);
   margin-bottom: 1.25rem;
 }
 
@@ -588,13 +555,15 @@ textarea {
   letter-spacing: -0.025em;
   margin: 0 0 1.2rem;
   max-width: 17ch;
+  text-shadow: 0 2px 16px rgba(3, 34, 34, 0.55);
 }
 
 .hero-lead {
   font-size: 1.05rem;
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.9);
   max-width: 54ch;
   margin: 0 0 1.9rem;
+  text-shadow: 0 1px 10px rgba(3, 34, 34, 0.55);
 }
 
 .hero-actions {
@@ -614,7 +583,8 @@ textarea {
 
 .hv-block {
   padding: 0.75rem 0.9rem;
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: rgba(3, 34, 34, 0.5);
+  backdrop-filter: blur(4px);
   border-left: 3px solid var(--accent-ochre);
 }
 
@@ -1812,6 +1782,37 @@ textarea {
   text-underline-offset: 4px;
 }
 
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.05rem;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sharp);
+  color: var(--ink-harbour);
+  text-decoration: none;
+  transition: background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms var(--ease-architectural);
+}
+
+.footer-social-link:hover {
+  background-color: var(--ink-harbour);
+  border-color: var(--ink-harbour);
+  color: var(--accent-ochre-bright);
+  transform: translateY(-2px);
+}
+
 /* ==========================================================================
    Dedicated Solution Sub-Pages (Containers, Custom Cabins, Homes, Steel)
    ========================================================================== */
@@ -2108,48 +2109,57 @@ textarea {
   }
 
   .nav-subtoggle {
-    width: 38px;
-    height: 38px;
-  }
-
-  .services-megamenu {
-    position: static;
-    width: 100%;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 320ms var(--ease-architectural);
-  }
-
-  .services-megamenu::before {
     display: none;
   }
 
-  .nav-dropdown:hover .services-megamenu,
-  .nav-dropdown:focus-within .services-megamenu {
-    max-height: 0;
-    opacity: 0;
-  }
-
-  .nav-dropdown.is-open .services-megamenu {
-    max-height: 640px;
+  .services-subbar {
+    position: static;
+    width: 100%;
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: none;
     opacity: 1;
-    border-bottom: 1px solid var(--border-hairline);
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
+    padding: 0.35rem 0 0.7rem 0.9rem;
   }
 
-  .mega-header {
-    padding: 0.6rem 0.75rem;
-    font-size: 0.78rem;
+  .services-subbar::before {
+    display: none;
   }
 
-  .mega-grid {
-    grid-template-columns: 1fr;
-    padding: 0.65rem;
+  .services-subbar-inner {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0.15rem;
+    padding-block: 0;
+    padding-inline: 0.85rem 0;
+    border-left: 2px solid var(--accent-ochre);
+  }
+
+  .services-subbar-inner a {
+    padding: 0.42rem 0;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.84);
+    white-space: normal;
+  }
+
+  .services-subbar-inner a::after {
+    display: none;
+  }
+
+  .services-subbar-inner a:hover,
+  .services-subbar-inner a.is-current {
+    color: var(--accent-ochre-bright);
   }
 
   .primary-nav .nav-cta {
@@ -2324,8 +2334,7 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .mosaic-wide,
-  .mega-item:last-child:nth-child(odd) {
+  .mosaic-wide {
     grid-column: span 1;
   }
 
@@ -2360,7 +2369,7 @@ textarea {
   .header-inner,
   .brand-logo,
   .primary-nav,
-  .services-megamenu,
+  .services-subbar,
   .hero-slide {
     transition: none;
   }

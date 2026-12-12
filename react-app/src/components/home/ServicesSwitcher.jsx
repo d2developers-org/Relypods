@@ -23,7 +23,7 @@ const CATEGORY_TABS = [
   {
     key: 'fabrication',
     letter: 'D',
-    title: 'Custom Container Fabrication',
+    title: 'Container Fabrication',
     subtitle: 'Offices, cafes, workshops & modular pods',
   },
   {
@@ -114,11 +114,11 @@ const CATEGORIES = {
   },
   fabrication: {
     badge: 'Commercial, Industrial & Modular',
-    title: 'Custom Container Fabrication',
+    title: 'Container Fabrication',
     description:
       'We transform standard and high-cube shipping containers into durable, turnkey structures tailored to your exact functional and aesthetic requirements.',
     image: '/assets/images/converted-pod.jpg',
-    imageAlt: 'Custom Container Fabrication pod',
+    imageAlt: 'Container Fabrication pod',
     cropTruss: false,
     pageUrl: '/services#custom-fabrication',
     specs: [

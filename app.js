@@ -84,11 +84,11 @@
 
     fabrication: {
       badge: "Commercial, Industrial & Modular",
-      title: "Custom Container Fabrication",
+      title: "Container Fabrication",
       description:
         "We transform standard and high-cube shipping containers into durable, turnkey structures tailored to your exact functional and aesthetic requirements.",
       image: "./assets/images/converted-pod.jpg",
-      imageAlt: "Custom Container Fabrication pod",
+      imageAlt: "Container Fabrication pod",
       cropTruss: false,
       pageUrl: "services.html#custom-fabrication",
       specs: [
@@ -251,7 +251,7 @@
     {
       grade: "Custom Fabrication",
       size: "20ft & 40ft Units",
-      title: "Custom Container Fabrication",
+      title: "Container Fabrication",
       desc: "Turnkey structures for site offices, retail kiosks, cafes, workshops, and modular living.",
       href: "services.html#custom-fabrication",
       linkText: "View Custom Fabrication"

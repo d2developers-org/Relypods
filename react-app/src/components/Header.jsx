@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
-const SERVICE_PATHS = [
-  '/services',
-  '/shipping-containers',
-  '/reefer-containers',
-  '/specialized-containers',
-  '/capsule-houses',
-  '/steel-fabrication',
+const SERVICE_LINKS = [
+  { to: '/shipping-containers', label: 'Shipping Container Sales' },
+  { to: '/reefer-containers', label: 'Reefer Containers' },
+  { to: '/specialized-containers', label: 'Specialized Containers' },
+  { to: '/capsule-houses', label: 'Capsule Houses' },
+  { to: '/steel-fabrication', label: 'Steel Fabrication' },
 ];
+
+const SERVICE_PATHS = ['/services', ...SERVICE_LINKS.map((item) => item.to)];
 
 export default function Header() {
   const { pathname } = useLocation();
@@ -123,49 +124,18 @@ export default function Header() {
                 <span className="nav-caret" aria-hidden="true"></span>
               </button>
             </div>
-            <div className="services-megamenu" aria-label="RelyPods services showcase">
-              <div className="mega-header">
-                <span>Our Services</span>
-                <Link to="/services" onClick={closeNavDrawer}>
-                  View all services
-                </Link>
-              </div>
-              <div className="mega-grid">
-                <Link to="/shipping-containers" className="mega-item" onClick={closeNavDrawer}>
-                  <img src="/assets/images/container-20ft.jpg" alt="Shipping Container Sales" />
-                  <div className="mega-item-body">
-                    <strong>Shipping Container Sales</strong>
-                    <span>New &amp; used 20ft GP, 40ft GP, and 40ft High Cube (HC) containers</span>
-                  </div>
-                </Link>
-                <Link to="/reefer-containers" className="mega-item" onClick={closeNavDrawer}>
-                  <img src="/assets/images/container-reefer.jpg" alt="Reefer Containers" />
-                  <div className="mega-item-body">
-                    <strong>Reefer Containers</strong>
-                    <span>20ft, 40ft, and 40ft HC refrigerated containers for cold storage</span>
-                  </div>
-                </Link>
-                <Link to="/specialized-containers" className="mega-item" onClick={closeNavDrawer}>
-                  <img src="/assets/images/container-specialised.jpg" alt="Specialized Containers" />
-                  <div className="mega-item-body">
-                    <strong>Specialized Containers</strong>
-                    <span>Open Top, Flat Rack, and Tank freight containers</span>
-                  </div>
-                </Link>
-                <Link to="/capsule-houses" className="mega-item" onClick={closeNavDrawer}>
-                  <img src="/assets/images/capsule-house.jpg" alt="Capsule Houses" />
-                  <div className="mega-item-body">
-                    <strong>Capsule Houses</strong>
-                    <span>Eco-Resorts &amp; Glamping, Compact Homes, and Private Studios</span>
-                  </div>
-                </Link>
-                <Link to="/steel-fabrication" className="mega-item" onClick={closeNavDrawer}>
-                  <img src="/assets/images/warehouse-shed.jpg" alt="Steel Fabrication" />
-                  <div className="mega-item-body">
-                    <strong>Steel Fabrication</strong>
-                    <span>A-Frame Houses, Warehouses, Industrial Sheds &amp; Steel Pergolas</span>
-                  </div>
-                </Link>
+            <div className="services-subbar" aria-label="RelyPods service categories">
+              <div className="container services-subbar-inner">
+                {SERVICE_LINKS.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className={pathname === item.to ? 'is-current' : undefined}
+                    onClick={closeNavDrawer}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

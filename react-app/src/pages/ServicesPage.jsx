@@ -87,7 +87,7 @@ const CORE_CAPABILITIES = [
 export default function ServicesPage() {
   usePageMeta(
     'Our Services — RelyPods',
-    'RelyPods services: Shipping Container Sales, Reefer Containers, Specialized Containers, Custom Container Fabrication, Capsule Houses, and Steel Fabrication.'
+    'RelyPods services: Shipping Container Sales, Reefer Containers, Specialized Containers, Container Fabrication, Capsule Houses, and Steel Fabrication.'
   );
 
   return (
@@ -96,7 +96,7 @@ export default function ServicesPage() {
         backTo="/"
         backLabel="Back to Home"
         title="OUR SERVICES"
-        lead="Shipping Container Sales, Reefer Containers, Specialized Containers, Custom Container Fabrication, Capsule Houses, and Steel Fabrication."
+        lead="Shipping Container Sales, Reefer Containers, Specialized Containers, Container Fabrication, Capsule Houses, and Steel Fabrication."
       />
 
       {/* 5 Individual Red-Headline Service Pages Overview */}
@@ -119,12 +119,12 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Custom Container Fabrication Section */}
+      {/* Container Fabrication Section */}
       <section className="custom-fab-section" id="custom-fabrication" aria-labelledby="custom-fab-heading">
         <div className="container">
           <div className="about-story-grid">
             <div className="about-story-copy">
-              <h2 id="custom-fab-heading">Custom Container Fabrication for Commercial, Industrial &amp; Modular Spaces</h2>
+              <h2 id="custom-fab-heading">Container Fabrication for Commercial, Industrial &amp; Modular Spaces</h2>
               <p>
                 We transform standard and high-cube shipping containers into durable, turnkey structures tailored to your exact functional and aesthetic requirements. Every fabrication project starts with structurally sound base units commonly 20ft GP, 40ft GP, and 40ft High Cube (HC) containers and applies precision structural steelwork, thermal insulation, electrical/MEP integration, and custom interior finishes for fast deployment and long-term performance.
               </p>
@@ -132,7 +132,7 @@ export default function ServicesPage() {
             <figure className="story-photo">
               <img
                 src="/assets/images/converted-pod.jpg"
-                alt="Custom Container Fabrication for Commercial, Industrial and Modular Spaces"
+                alt="Container Fabrication for Commercial, Industrial and Modular Spaces"
                 loading="lazy"
               />
             </figure>

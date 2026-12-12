@@ -23,7 +23,7 @@ High-grade new and used shipping containers for storage, logistics, and commerci
 • Temperature-Controlled: 20FT & 40FT Refrigerated (Reefer) containers.
 • Specialised Units: Flat Rack, Open Top, and custom-sourced containers.
 
-B. Custom Container Fabrication
+B. Container Fabrication
 
 We convert standard shipping containers into ready-to-use, functional spaces.
 • Workspaces: Portable site offices, office containers, and security cabins.
