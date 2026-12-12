@@ -148,7 +148,16 @@ export default function ShippingContainersPage() {
                       <strong>Capacity:</strong> {unit.capacity}
                     </li>
                   </ul>
-                  <Link to="/contact" className="btn btn-primary unit-quote-btn">
+                  <Link
+                    to={`/contact?service=${encodeURIComponent('Shipping Container Sales')}&unit=${encodeURIComponent(
+                      condition === 'new'
+                        ? `${unit.title} — New (One-Trip)`
+                        : condition === 'used'
+                          ? `${unit.title} — Inspected Used`
+                          : unit.title
+                    )}`}
+                    className="btn btn-primary unit-quote-btn"
+                  >
                     {unit.cta}
                   </Link>
                 </div>

@@ -54,7 +54,10 @@ export default function CapsuleHousesPage() {
                     Factory-built precision, weather-tight insulation, modern interiors, and rapid on-site setup with minimal ground disturbance.
                   </p>
                 </div>
-                <Link to="/contact" className="btn btn-primary unit-quote-btn">
+                <Link
+                  to={`/contact?service=${encodeURIComponent('Capsule Houses')}&unit=${encodeURIComponent('Capsule Houses')}`}
+                  className="btn btn-primary unit-quote-btn"
+                >
                   Inquire about Capsule Houses
                 </Link>
               </div>

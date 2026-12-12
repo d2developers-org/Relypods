@@ -95,7 +95,10 @@ export default function SteelFabricationPage() {
                 <div className="unit-body">
                   <h3>{app.title}</h3>
                   <p>{app.description}</p>
-                  <Link to="/contact" className="btn btn-primary unit-quote-btn">
+                  <Link
+                    to={`/contact?service=${encodeURIComponent('Steel Fabrication')}&unit=${encodeURIComponent(app.title)}`}
+                    className="btn btn-primary unit-quote-btn"
+                  >
                     {app.cta}
                   </Link>
                 </div>
