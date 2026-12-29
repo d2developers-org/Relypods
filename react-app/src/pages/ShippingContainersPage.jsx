@@ -32,7 +32,7 @@ const USE_CASES = [
 
 const CONTAINER_UNITS = [
   {
-    image: '/assets/images/container-20ft.jpg',
+    image: '/assets/images/container-20ft-gp.jpg',
     alt: '20ft General Purpose (GP) shipping container',
     title: '20ft General Purpose (GP)',
     external: '20′0″ × 8′0″ × 8′6″ (6.06 m × 2.44 m × 2.59 m)',
@@ -41,7 +41,7 @@ const CONTAINER_UNITS = [
     cta: 'Inquire about 20ft GP',
   },
   {
-    image: '/assets/images/container-40ft.jpg',
+    image: '/assets/images/container-40ft-gp.avif',
     alt: '40ft General Purpose (GP) shipping container',
     title: '40ft General Purpose (GP)',
     external: '40′0″ × 8′0″ × 8′6″ (12.19 m × 2.44 m × 2.59 m)',
@@ -50,7 +50,7 @@ const CONTAINER_UNITS = [
     cta: 'Inquire about 40ft GP',
   },
   {
-    image: '/assets/images/container-40hc.jpg',
+    image: '/assets/images/container-40hc-new.webp',
     alt: '40ft High Cube (HC) shipping container',
     title: '40ft High Cube (HC)',
     external: '40′0″ × 8′0″ × 9′6″ (12.19 m × 2.44 m × 2.89 m)',
@@ -65,7 +65,7 @@ export default function ShippingContainersPage() {
   const [condition, setCondition] = useState('all');
 
   usePageMeta(
-    'Shipping Container Sales — RelyPods',
+    'Shipping Container — RelyPods',
     'New and Used Shipping Containers for Storage, Logistics & Commercial Use: 20ft GP, 40ft GP, and 40ft High Cube (HC).'
   );
 
@@ -74,7 +74,7 @@ export default function ShippingContainersPage() {
       <PageBanner
         backTo="/services"
         backLabel="Back to Our Services"
-        title="Shipping Container Sales"
+        title="Shipping Container"
         lead="New and Used Shipping Containers for Storage, Logistics & Commercial Use"
         sublead="We supply high-grade new (one-trip) and inspected used shipping containers engineered for dependable on-site storage, freight and supply chain logistics, and commercial applications. From compact 20ft GP units to extra-tall 40ft High Cube (HC) containers, every option is built for weatherproof security, structural durability, and rapid deployment."
       >
@@ -149,7 +149,7 @@ export default function ShippingContainersPage() {
                     </li>
                   </ul>
                   <Link
-                    to={`/contact?service=${encodeURIComponent('Shipping Container Sales')}&unit=${encodeURIComponent(
+                    to={`/contact?service=${encodeURIComponent('Shipping Container')}&unit=${encodeURIComponent(
                       condition === 'new'
                         ? `${unit.title} — New (One-Trip)`
                         : condition === 'used'

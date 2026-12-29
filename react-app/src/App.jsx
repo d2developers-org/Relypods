@@ -8,6 +8,7 @@ import ServicesPage from './pages/ServicesPage';
 import ShippingContainersPage from './pages/ShippingContainersPage';
 import ReeferContainersPage from './pages/ReeferContainersPage';
 import SpecializedContainersPage from './pages/SpecializedContainersPage';
+import ContainerFabricationPage from './pages/ContainerFabricationPage';
 import CapsuleHousesPage from './pages/CapsuleHousesPage';
 import SteelFabricationPage from './pages/SteelFabricationPage';
 import ContactPage from './pages/ContactPage';
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/shipping-containers" element={<ShippingContainersPage />} />
           <Route path="/reefer-containers" element={<ReeferContainersPage />} />
           <Route path="/specialized-containers" element={<SpecializedContainersPage />} />
+          <Route path="/container-fabrication" element={<ContainerFabricationPage />} />
           <Route path="/capsule-houses" element={<CapsuleHousesPage />} />
           <Route path="/steel-fabrication" element={<SteelFabricationPage />} />
           <Route path="/contact" element={<ContactPage />} />

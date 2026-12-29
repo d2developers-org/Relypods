@@ -4,16 +4,16 @@ import PageBanner from '../components/PageBanner';
 
 const SERVICE_DIVISIONS = [
   {
-    image: '/assets/images/container-20ft.jpg',
+    image: '/assets/images/container-40ft-gp.avif',
     alt: 'New and Used Shipping Containers',
-    title: 'Shipping Container Sales',
+    title: 'Shipping Container',
     description:
       'New and Used Shipping Containers for Storage, Logistics & Commercial Use — 20ft General Purpose (GP), 40ft General Purpose (GP), and 40ft High Cube (HC).',
     to: '/shipping-containers',
-    cta: 'Open Shipping Container Sales',
+    cta: 'Open Shipping Container',
   },
   {
-    image: '/assets/images/container-reefer.jpg',
+    image: '/assets/images/reefer-20ft.avif',
     alt: 'Reefer Containers',
     title: 'Reefer Containers',
     description:
@@ -31,7 +31,16 @@ const SERVICE_DIVISIONS = [
     cta: 'Open Specialized Containers',
   },
   {
-    image: '/assets/images/capsule-house.jpg',
+    image: '/assets/images/converted-pod.jpg',
+    alt: 'Container Fabrication',
+    title: 'Container Fabrication',
+    description:
+      'Custom Container Fabrication for Commercial, Industrial & Modular Spaces — site offices, retail kiosks, cafes, workshops, and modular living pods.',
+    to: '/container-fabrication',
+    cta: 'Open Container Fabrication',
+  },
+  {
+    image: '/assets/images/capsule-pod-balcony.avif',
     alt: 'Capsule Houses',
     title: 'Capsule Houses',
     description:
@@ -87,7 +96,7 @@ const CORE_CAPABILITIES = [
 export default function ServicesPage() {
   usePageMeta(
     'Our Services — RelyPods',
-    'RelyPods services: Shipping Container Sales, Reefer Containers, Specialized Containers, Container Fabrication, Capsule Houses, and Steel Fabrication.'
+    'RelyPods services: Shipping Container, Reefer Containers, Specialized Containers, Container Fabrication, Capsule Houses, and Steel Fabrication.'
   );
 
   return (
@@ -96,7 +105,7 @@ export default function ServicesPage() {
         backTo="/"
         backLabel="Back to Home"
         title="OUR SERVICES"
-        lead="Shipping Container Sales, Reefer Containers, Specialized Containers, Container Fabrication, Capsule Houses, and Steel Fabrication."
+        lead="Shipping Container, Reefer Containers, Specialized Containers, Container Fabrication, Capsule Houses, and Steel Fabrication."
       />
 
       {/* 5 Individual Red-Headline Service Pages Overview */}

@@ -17,6 +17,24 @@ const CAPSULE_APPLICATIONS = [
   },
 ];
 
+const CAPSULE_GALLERY = [
+  {
+    image: '/assets/images/capsule-pod-balcony.avif',
+    alt: 'Panoramic Capsule House with curved glass balcony',
+    caption: 'Eco-Resorts & Glamping',
+  },
+  {
+    image: '/assets/images/capsule-pod-resort.jpg',
+    alt: 'Prefabricated Capsule House installed on compact gravel pad',
+    caption: 'Compact Homes & Guest Suites',
+  },
+  {
+    image: '/assets/images/capsule-apple-cabin.webp',
+    alt: 'Insulated Capsule Pod studio in outdoor setting',
+    caption: 'Private Studios & Remote Offices',
+  },
+];
+
 export default function CapsuleHousesPage() {
   usePageMeta(
     'Capsule Houses — RelyPods',
@@ -37,7 +55,11 @@ export default function CapsuleHousesPage() {
           <div className="unit-catalog">
             <article className="unit-row">
               <div className="unit-media">
-                <img src="/assets/images/capsule-house.jpg" alt="Prefabricated RelyPods Capsule House" loading="lazy" />
+                <img
+                  src="/assets/images/capsule-pod-balcony.avif"
+                  alt="Prefabricated RelyPods Capsule House"
+                  loading="lazy"
+                />
               </div>
               <div className="unit-body">
                 <h2>Capsule Houses</h2>
@@ -62,6 +84,15 @@ export default function CapsuleHousesPage() {
                 </Link>
               </div>
             </article>
+          </div>
+
+          <div className="media-trio-grid" aria-label="Capsule House designs">
+            {CAPSULE_GALLERY.map((item) => (
+              <figure key={item.image} className="media-trio-card">
+                <img src={item.image} alt={item.alt} loading="lazy" />
+                <figcaption>{item.caption}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>

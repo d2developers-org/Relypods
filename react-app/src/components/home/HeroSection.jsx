@@ -2,48 +2,48 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const SLIDE_IMAGES = [
-  '/assets/images/container-20ft.jpg',
-  '/assets/images/container-40hc.jpg',
-  '/assets/images/container-reefer.jpg',
-  '/assets/images/converted-pod.jpg',
+  '/assets/images/hero-banner-1.png',
+  '/assets/images/hero-banner-2.png',
+  '/assets/images/hero-banner-3.png',
+  '/assets/images/hero-banner-4.png',
 ];
 
 const HERO_SLIDES = [
   {
     grade: 'New & Used',
-    size: '20ft GP',
-    title: '20ft General Purpose (GP)',
-    desc: 'Ideal for tight sites, dense cargo, and secure storage.',
+    size: '20ft GP & 40ft HC',
+    title: 'Shipping Container',
+    desc: 'High-grade new (one-trip) and inspected used 20ft GP, 40ft GP, and 40ft High Cube (HC) containers.',
     to: '/shipping-containers',
-    linkText: 'View Shipping Container Sales',
-    dotLabel: '20ft',
+    linkText: 'View Shipping Container',
+    dotLabel: 'Containers',
   },
   {
-    grade: 'New & Used',
-    size: '40ft GP & 40ft HC',
-    title: '40ft GP & 40ft High Cube (HC)',
-    desc: 'Extra vertical clearance for tall cargo, racking, or commercial conversions.',
-    to: '/shipping-containers',
-    linkText: 'View 40ft Dimensions',
-    dotLabel: '40ft',
-  },
-  {
-    grade: 'New & Used',
-    size: '20ft & 40ft Reefer',
-    title: 'Reefer Containers',
-    desc: 'Temperature-controlled storage, perishable freight logistics, and cold-chain applications.',
-    to: '/reefer-containers',
-    linkText: 'View Reefer Containers',
-    dotLabel: 'Reefer',
-  },
-  {
-    grade: 'Custom Fabrication',
-    size: '20ft & 40ft Units',
+    grade: 'Custom Build',
+    size: 'Exterior & Interior',
     title: 'Container Fabrication',
-    desc: 'Turnkey structures for site offices, retail kiosks, cafes, workshops, and modular living.',
-    to: '/services#custom-fabrication',
-    linkText: 'View Custom Fabrication',
-    dotLabel: 'Custom',
+    desc: 'Turnkey container offices, control rooms, retail kiosks, workshops, and modular spaces with finished interiors.',
+    to: '/container-fabrication',
+    linkText: 'View Container Fabrication',
+    dotLabel: 'Fabrication',
+  },
+  {
+    grade: 'Modular Living',
+    size: 'Capsule & A-Frame',
+    title: 'Capsule Houses & A-Frame Homes',
+    desc: 'Prefabricated capsule living pods and architectural A-frame homes built for fast setup and smart space efficiency.',
+    to: '/capsule-houses',
+    linkText: 'View Capsule Houses',
+    dotLabel: 'Living Pods',
+  },
+  {
+    grade: 'Steel Structures',
+    size: 'Warehouse · Pergola · Steel',
+    title: 'Steel Fabrication',
+    desc: 'Warehouses and industrial sheds, outdoor steel pergolas, structural frameworks, and long-span roofing.',
+    to: '/steel-fabrication',
+    linkText: 'View Steel Fabrication',
+    dotLabel: 'Steel',
   },
 ];
 
@@ -77,7 +77,8 @@ export default function HeroSection() {
     startSlideTimer();
   }
 
-  const activeSlide = HERO_SLIDES[activeSlideIndex];
+  const safeSlideIndex = ((activeSlideIndex % HERO_SLIDES.length) + HERO_SLIDES.length) % HERO_SLIDES.length;
+  const activeSlide = HERO_SLIDES[safeSlideIndex];
 
   return (
     <section className="hero" aria-labelledby="hero-heading">
@@ -85,7 +86,7 @@ export default function HeroSection() {
         {SLIDE_IMAGES.map((src, idx) => (
           <div
             key={src}
-            className={`hero-slide${idx === activeSlideIndex ? ' is-active' : ''}`}
+            className={`hero-slide${idx === safeSlideIndex ? ' is-active' : ''}`}
             style={{ backgroundImage: `url('${src}')` }}
           ></div>
         ))}
@@ -104,7 +105,7 @@ export default function HeroSection() {
             <span>Modular Spaces. Industrial Solutions. Endless Possibilities.</span>
           </div>
 
-          <h1 id="hero-heading">Modular Spaces &amp; Custom Industrial Fabrication</h1>
+          <h1 id="hero-heading">Practical Modular Spaces &amp; Custom Industrial Fabrication</h1>
 
           <p className="hero-lead">
             RelyPods is a dedicated expansion brand under RelyPearl, building on the container sales and branding roots of RelyStudio. We deliver shipping containers, reefer units, specialised freight containers, capsule homes, I-capsules, and custom steel structures built for durability and fast deployment.
@@ -117,17 +118,6 @@ export default function HeroSection() {
             <Link to="/contact" className="btn btn-ghost-light">
               Contact us
             </Link>
-          </div>
-
-          <div className="hero-vision-strip">
-            <div className="hv-block">
-              <strong>Vision</strong>
-              <span>Lead in modular construction and industrial fabrication with innovative, cost-effective spaces.</span>
-            </div>
-            <div className="hv-block">
-              <strong>Mission</strong>
-              <span>Deliver reliable, quality-driven container and steel solutions tailored to your exact project needs.</span>
-            </div>
           </div>
         </div>
 
@@ -146,7 +136,7 @@ export default function HeroSection() {
             <div className="slide-card-footer">
               <div className="slide-dots" role="tablist" aria-label="Choose featured container">
                 {HERO_SLIDES.map((slide, idx) => {
-                  const isCurrent = idx === activeSlideIndex;
+                  const isCurrent = idx === safeSlideIndex;
                   return (
                     <button
                       key={slide.dotLabel}

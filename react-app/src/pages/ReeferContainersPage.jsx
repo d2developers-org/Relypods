@@ -19,8 +19,8 @@ const USE_CASES = [
 
 const REEFER_UNITS = [
   {
-    image: '/assets/images/container-reefer.jpg',
-    alt: 'Reefer container fleet and refrigerated units',
+    image: '/assets/images/reefer-20ft.avif',
+    alt: '20ft Refrigerated Reefer container',
     title: '20ft Reefer Container',
     external: '20′0″ × 8′0″ × 8′6″ (6.06 m × 2.44 m × 2.59 m)',
     internal: '~17′10″ × 7′6″ × 7′5″ (5.44 m × 2.29 m × 2.27 m)',
@@ -28,7 +28,7 @@ const REEFER_UNITS = [
     cta: 'Inquire about 20ft Reefer',
   },
   {
-    image: '/assets/images/reefer-stacked.jpg',
+    image: '/assets/images/reefer-40ft.jpg',
     alt: '40ft Refrigerated Reefer container',
     title: '40ft Reefer Container',
     external: '40′0″ × 8′0″ × 8′6″ (12.19 m × 2.44 m × 2.59 m)',
@@ -37,7 +37,7 @@ const REEFER_UNITS = [
     cta: 'Inquire about 40ft Reefer',
   },
   {
-    image: '/assets/images/reefer-one.jpg',
+    image: '/assets/images/reefer-40hc.webp',
     alt: '40ft High Cube Reefer container',
     title: '40ft High Cube (HC) Reefer Container',
     external: '40′0″ × 8′0″ × 9′6″ (12.19 m × 2.44 m × 2.89 m)',

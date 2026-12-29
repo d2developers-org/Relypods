@@ -4,7 +4,7 @@ import usePageMeta from '../hooks/usePageMeta';
 import PageBanner from '../components/PageBanner';
 
 const SERVICE_OPTIONS = [
-  'Shipping Container Sales',
+  'Shipping Container',
   'Reefer Containers',
   'Specialized Containers',
   'Container Fabrication',
@@ -14,11 +14,28 @@ const SERVICE_OPTIONS = [
 
 const BRANCH_OPTIONS = [
   'Chennai',
-  'Coimbatore',
   'Tuticorin',
   'Cochin',
   'Other location',
 ];
+
+const WHATSAPP_NUMBER = '919500307824';
+const DEFAULT_INQUIRY_ENDPOINT =
+  'https://script.google.com/macros/s/AKfycbzbc7Ck03duAnxh2O0VrC7gMq43WWJ9PFCLYaMzg0Z5LG4wI7RtbPsE8NVkbZQoue3BJw/exec';
+
+function buildWhatsAppFallbackUrl({ service, unit, branch, name, phone, email, notes }) {
+  const lines = [
+    'Hello RelyPods, I would like to submit an inquiry:',
+    `Service: ${service}`,
+    unit ? `Unit / Size: ${unit}` : '',
+    `Branch: ${branch}`,
+    `Name / Company: ${name}`,
+    `Phone: ${phone}`,
+    `Email: ${email}`,
+    notes ? `Requirements: ${notes}` : '',
+  ].filter(Boolean);
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
 
 export default function ContactPage() {
   const [searchParams] = useSearchParams();
@@ -37,6 +54,7 @@ export default function ContactPage() {
   const [website, setWebsite] = useState('');
   const [status, setStatus] = useState('idle');
   const [feedback, setFeedback] = useState('');
+  const [fallbackUrl, setFallbackUrl] = useState('');
 
   useEffect(() => {
     if (SERVICE_OPTIONS.includes(initialServiceParam)) {
@@ -49,7 +67,7 @@ export default function ContactPage() {
 
   usePageMeta(
     'Contact us — RelyPods',
-    'Contact RelyPods at Erikarai Street, Nerkundaram, Chennai. Call 9500307824. Branches in Coimbatore, Tuticorin & Cochin.'
+    'Contact RelyPods at Pettukola Towers, 4th Floor, #190A, Poonamalle High Road, Kilpauk, Chennai – 600 010, India. Call +91 95003 07824. Branches in Tuticorin & Cochin.'
   );
 
   async function handleSubmit(event) {
@@ -62,21 +80,38 @@ export default function ContactPage() {
 
     if (website) {
       setStatus('success');
+      setFallbackUrl('');
       setFeedback(`Inquiry sent for ${trimmedName || 'your project'}.`);
       return;
     }
 
-    const endpoint = (import.meta.env.VITE_INQUIRY_ENDPOINT || '').trim();
+    const endpoint = (import.meta.env.VITE_INQUIRY_ENDPOINT || DEFAULT_INQUIRY_ENDPOINT).trim();
+    const waUrl = buildWhatsAppFallbackUrl({
+      service,
+      unit: trimmedUnit,
+      branch,
+      name: trimmedName,
+      phone: trimmedPhone,
+      email: trimmedEmail,
+      notes: trimmedNotes,
+    });
+
     if (!endpoint) {
       setStatus('error');
+      setFallbackUrl(waUrl);
       setFeedback(
-        'Email delivery is not connected yet (set VITE_INQUIRY_ENDPOINT). Please call 9500307824 for direct support.'
+        'Email delivery is not available right now. Click below to send your inquiry directly via WhatsApp.'
       );
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
       return;
     }
 
     setStatus('submitting');
+    setFallbackUrl('');
     setFeedback('Sending your inquiry...');
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
 
     try {
       const response = await fetch(endpoint, {
@@ -84,6 +119,7 @@ export default function ContactPage() {
         headers: {
           'Content-Type': 'text/plain;charset=utf-8',
         },
+        signal: controller.signal,
         body: JSON.stringify({
           service,
           unit: trimmedUnit,
@@ -115,8 +151,9 @@ export default function ContactPage() {
       }
 
       setStatus('success');
+      setFallbackUrl('');
       setFeedback(
-        `Inquiry sent for ${trimmedName} — ${service}. We will reach out shortly, or call 9500307824.`
+        `Inquiry sent for ${trimmedName} — ${service}. We will reach out shortly, or call +91 95003 07824.`
       );
       setName('');
       setPhone('');
@@ -124,9 +161,13 @@ export default function ContactPage() {
       setNotes('');
     } catch {
       setStatus('error');
+      setFallbackUrl(waUrl);
       setFeedback(
-        'Could not send automatically right now. Please call 9500307824 for immediate assistance.'
+        'Email delivery failed. Redirecting your inquiry to WhatsApp — click below if it did not open.'
       );
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    } finally {
+      window.clearTimeout(timeoutId);
     }
   }
 
@@ -143,7 +184,7 @@ export default function ContactPage() {
         backTo="/"
         backLabel="Back to Home"
         title="Contact us"
-        lead="Relypods — Chennai Head Office &amp; Branches in Coimbatore, Tuticorin &amp; Cochin."
+        lead="Relypods — Chennai Head Office &amp; Branches in Tuticorin &amp; Cochin."
       />
 
       <section className="contact-section" id="contact" aria-labelledby="contact-details-heading">
@@ -157,24 +198,33 @@ export default function ContactPage() {
                 <p>
                   Relypods,
                   <br />
-                  Erikarai Street,
+                  Pettukola Towers, 4th Floor,
                   <br />
-                  Nerkundaram,
+                  #190A, Poonamalle High Road,
                   <br />
-                  Chennai.
+                  Kilpauk, Chennai – 600 010,
+                  <br />
+                  India.
                 </p>
               </div>
 
               <div className="why-card">
                 <h3>Phone</h3>
                 <p>
-                  <a href="tel:9500307824">Call 9500307824</a>
+                  <a href="tel:+919500307824">Call +91 95003 07824</a>
+                </p>
+              </div>
+
+              <div className="why-card">
+                <h3>Email</h3>
+                <p>
+                  <a href="mailto:info@relypods.com">info@relypods.com</a>
                 </p>
               </div>
 
               <div className="why-card">
                 <h3>Our Branches</h3>
-                <p>Coimbatore, Tuticorin &amp; Cochin</p>
+                <p>Tuticorin &amp; Cochin</p>
               </div>
             </div>
           </div>
@@ -300,6 +350,16 @@ export default function ContactPage() {
               >
                 {status === 'submitting' ? 'Sending...' : 'Send inquiry'}
               </button>
+              {fallbackUrl && (
+                <a
+                  href={fallbackUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn whatsapp-fallback-btn"
+                >
+                  Send via WhatsApp
+                </a>
+              )}
               <p className={feedbackClass} id="form-feedback" role="status" aria-live="polite">
                 {feedback}
               </p>

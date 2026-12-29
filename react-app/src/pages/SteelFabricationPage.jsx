@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom';
 import usePageMeta from '../hooks/usePageMeta';
 import PageBanner from '../components/PageBanner';
@@ -31,18 +32,26 @@ const STEEL_APPLICATIONS = [
 
 const STEEL_CAPABILITIES = [
   {
+    image: '/assets/images/steel-pergola.webp',
+    alt: 'Custom-engineered outdoor Steel Pergola',
     title: 'Steel Pergolas',
     text: 'Custom-engineered outdoor pergolas, patio shades, and architectural louver structures for homes, resorts, cafes, and commercial courtyards.',
   },
   {
+    image: '/assets/images/steel-framework.jpg',
+    alt: 'Load-bearing steel Structural Frameworks',
     title: 'Structural Frameworks',
     text: 'Load-bearing steel columns, beams, trusses, and framing systems fabricated for accuracy, alignment, and fast on-site erection.',
   },
   {
+    image: '/assets/images/steel-roofing.jpg',
+    alt: 'Weather-ready steel Roofing Structures',
     title: 'Roofing Structures',
     text: 'Weather-ready steel roof trusses, shed roofing systems, canopies, and structural supports engineered to handle wind, rain, and span requirements.',
   },
   {
+    image: '/assets/images/steel-custom-metal.webp',
+    alt: 'Custom Metal Fabrication steel staircase and assembly',
     title: 'Custom Metal Fabrication',
     text: 'Bespoke steel brackets, staircases, railings, mezzanines, and project-specific metal assemblies built to architectural or engineering drawings.',
   },
@@ -80,7 +89,10 @@ export default function SteelFabricationPage() {
       />
 
       {/* Core Project Applications */}
-      <section className="catalog-section" aria-labelledby="steel-apps-heading">
+      <section
+        className="catalog-section"
+        aria-labelledby="steel-apps-heading"
+      >
         <div className="container">
           <div className="section-intro">
             <h2 id="steel-apps-heading">Core Project Applications</h2>
@@ -92,11 +104,15 @@ export default function SteelFabricationPage() {
                 <div className="unit-media">
                   <img src={app.image} alt={app.alt} loading="lazy" />
                 </div>
+
                 <div className="unit-body">
                   <h3>{app.title}</h3>
                   <p>{app.description}</p>
+
                   <Link
-                    to={`/contact?service=${encodeURIComponent('Steel Fabrication')}&unit=${encodeURIComponent(app.title)}`}
+                    to={`/contact?service=${encodeURIComponent(
+                      'Steel Fabrication'
+                    )}&unit=${encodeURIComponent(app.title)}`}
                     className="btn btn-primary unit-quote-btn"
                   >
                     {app.cta}
@@ -109,35 +125,56 @@ export default function SteelFabricationPage() {
       </section>
 
       {/* Steel Fabrication Capabilities */}
-      <section className="why-home-section" aria-labelledby="steel-caps-heading">
+      <section
+        className="why-home-section"
+        aria-labelledby="steel-caps-heading"
+      >
         <div className="container">
           <div className="section-intro">
-            <h2 id="steel-caps-heading">Steel Fabrication Capabilities</h2>
+            <h2 id="steel-caps-heading">
+              Steel Fabrication Capabilities
+            </h2>
           </div>
-          <div className="why-four-grid">
+
+          <div className="capability-photo-grid">
             {STEEL_CAPABILITIES.map((cap) => (
-              <article key={cap.title} className="why-card">
-                <h3>{cap.title}</h3>
-                <p>{cap.text}</p>
+              <article
+                key={cap.title}
+                className="why-card capability-card"
+              >
+                <div className="capability-media">
+                  <img src={cap.image} alt={cap.alt} loading="lazy" />
+                </div>
+
+                <div className="capability-body">
+                  <h3>{cap.title}</h3>
+                  <p>{cap.text}</p>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
+
       {/* Why Choose Our Custom Steel Fabrication */}
       <section className="catalog-section" aria-labelledby="steel-why-heading">
         <div className="container">
           <div className="section-intro">
-            <h2 id="steel-why-heading">Why Choose Our Custom Steel Fabrication</h2>
+            <h2 id="steel-why-heading">
+              Why Choose Our Custom Steel Fabrication
+            </h2>
           </div>
+
           <div className="why-four-grid">
-            {STEEL_WHY.map((item) => (
-              <article key={item.title} className="why-card">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
+            {STEEL_WHY.map((item) => {
+              return (
+                <article key={item.title} className="why-card">
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

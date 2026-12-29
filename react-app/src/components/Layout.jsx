@@ -1,6 +1,7 @@
 import LineageBar from './LineageBar';
 import Header from './Header';
 import Footer from './Footer';
+import WhatsAppWidget from './WhatsAppWidget';
 
 export default function Layout({ children }) {
   return (
@@ -12,6 +13,7 @@ export default function Layout({ children }) {
       <Header />
       <main id="main-content">{children}</main>
       <Footer />
+      <WhatsAppWidget />
     </>
   );
 }

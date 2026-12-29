@@ -5,7 +5,7 @@ const CATEGORY_TABS = [
   {
     key: 'shipping',
     letter: 'A',
-    title: 'Shipping Container Sales',
+    title: 'Shipping Container',
     subtitle: '20ft GP, 40ft GP, and 40ft High Cube (HC)',
   },
   {
@@ -43,11 +43,11 @@ const CATEGORY_TABS = [
 const CATEGORIES = {
   shipping: {
     badge: 'New & Used Containers',
-    title: 'Shipping Container Sales',
+    title: 'Shipping Container',
     description:
       'We supply high-grade new (one-trip) and inspected used shipping containers engineered for dependable on-site storage, freight and supply chain logistics, and commercial applications.',
-    image: '/assets/images/container-20ft.jpg',
-    imageAlt: '20ft and 40ft Shipping Container Sales',
+    image: '/assets/images/container-40ft-gp.avif',
+    imageAlt: '20ft and 40ft Shipping Container',
     cropTruss: false,
     pageUrl: '/shipping-containers',
     specs: [
@@ -70,7 +70,7 @@ const CATEGORIES = {
     title: 'Reefer Containers',
     description:
       'New (one-trip) and inspected used refrigerated containers engineered for temperature-controlled storage, perishable freight logistics, and commercial cold-chain applications.',
-    image: '/assets/images/container-reefer.jpg',
+    image: '/assets/images/reefer-20ft.avif',
     imageAlt: 'Refrigerated Reefer Containers',
     cropTruss: false,
     pageUrl: '/reefer-containers',
@@ -120,7 +120,7 @@ const CATEGORIES = {
     image: '/assets/images/converted-pod.jpg',
     imageAlt: 'Container Fabrication pod',
     cropTruss: false,
-    pageUrl: '/services#custom-fabrication',
+    pageUrl: '/container-fabrication',
     specs: [
       {
         label: 'Site Offices, Cabins & Control Rooms',
@@ -141,7 +141,7 @@ const CATEGORIES = {
     title: 'Capsule Houses',
     description:
       'Sleek, prefabricated living and workspace pods designed for fast installation and smart space efficiency.',
-    image: '/assets/images/capsule-house.jpg',
+    image: '/assets/images/capsule-pod-balcony.avif',
     imageAlt: 'Prefabricated Capsule House',
     cropTruss: false,
     pageUrl: '/capsule-houses',

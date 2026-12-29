@@ -17,7 +17,7 @@ const SOCIAL_LINKS = [
   {
     id: 'facebook',
     label: 'Facebook',
-    href: 'Facebook.com/relypods',
+    href: 'https://www.facebook.com/relypods',
     icon: (
       <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
         <path d="M13.5 21.75V13.1h2.9l.435-3.37H13.5V7.58c0-.975.27-1.64 1.67-1.64h1.78V2.93c-.307-.041-1.36-.13-2.59-.13-2.565 0-4.32 1.566-4.32 4.44v2.49H7.14v3.37h2.9v8.65h3.46z" />
@@ -48,14 +48,19 @@ export default function Footer() {
             width="144"
             height="78"
           />
-          <p>
-            Think Modular. Build Smarter. A RelyPearl Brand. Built on the container sales and branding roots of RelyStudio.
-          </p>
-          <p className="footer-address">
-            Relypods, Erikarai Street, Nerkundaram, Chennai. | Call: 9500307824
-            <br />
-            Our Branches: Coimbatore, Tuticorin &amp; Cochin
-          </p>
+          <p>Think Modular. Build Smarter.</p>
+          <div className="footer-contact-list">
+            <p className="footer-address">
+              Relypods, Pettukola Towers, 4th Floor, #190A, Poonamalle High Road, Kilpauk, Chennai – 600 010, India.
+            </p>
+            <p className="footer-contact-line">
+              Call: <a href="tel:+919500307824">+91 95003 07824</a>
+            </p>
+            <p className="footer-contact-line">
+              Email: <a href="mailto:info@relypods.com">info@relypods.com</a>
+            </p>
+            <p className="footer-contact-line">Our Branches: Tuticorin &amp; Cochin</p>
+          </div>
           <div className="footer-social" aria-label="RelyPods social profiles">
             {SOCIAL_LINKS.map((item) => {
               const isConfigured = Boolean(item.href && item.href !== '#');
@@ -81,13 +86,16 @@ export default function Footer() {
           <h3>Services</h3>
           <ul>
             <li>
-              <Link to="/shipping-containers">Shipping Container Sales</Link>
+              <Link to="/shipping-containers">Shipping Container</Link>
             </li>
             <li>
               <Link to="/reefer-containers">Reefer Containers</Link>
             </li>
             <li>
               <Link to="/specialized-containers">Specialized Containers</Link>
+            </li>
+            <li>
+              <Link to="/container-fabrication">Container Fabrication</Link>
             </li>
             <li>
               <Link to="/capsule-houses">Capsule Houses</Link>
@@ -97,24 +105,17 @@ export default function Footer() {
             </li>
           </ul>
         </div>
+      </div>
 
-        <div className="footer-col">
-          <h3>Pages</h3>
-          <ul>
-            <li>
-              <Link to="/">Home</Link>
-            </li>
-            <li>
-              <Link to="/about">About</Link>
-            </li>
-            <li>
-              <Link to="/services">Our Services</Link>
-            </li>
-            <li>
-              <Link to="/contact">Contact us</Link>
-            </li>
-          </ul>
-        </div>
+      <div className="container footer-bottom">
+        <a
+          href="https://relystudio.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="footer-credit"
+        >
+          DESIGNED BY RELYSTUDIO
+        </a>
       </div>
     </footer>
   );

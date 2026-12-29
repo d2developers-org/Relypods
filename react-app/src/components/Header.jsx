@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 const SERVICE_LINKS = [
-  { to: '/shipping-containers', label: 'Shipping Container Sales' },
+  { to: '/shipping-containers', label: 'Shipping Container' },
   { to: '/reefer-containers', label: 'Reefer Containers' },
   { to: '/specialized-containers', label: 'Specialized Containers' },
+  { to: '/container-fabrication', label: 'Container Fabrication' },
   { to: '/capsule-houses', label: 'Capsule Houses' },
   { to: '/steel-fabrication', label: 'Steel Fabrication' },
 ];
@@ -24,10 +25,18 @@ export default function Header() {
   const isServices = SERVICE_PATHS.includes(pathname);
   const isContact = pathname === '/contact';
 
-  function closeNavDrawer() {
+  function closeNavDrawer(event) {
+    if (event?.currentTarget instanceof HTMLElement) {
+      event.currentTarget.blur();
+    }
     setIsNavOpen(false);
     setIsDropdownOpen(false);
   }
+
+  useEffect(() => {
+    setIsNavOpen(false);
+    setIsDropdownOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     function handleDocumentClick(event) {
@@ -105,7 +114,12 @@ export default function Header() {
           <Link to="/about" className={isAbout ? 'is-current' : undefined} onClick={closeNavDrawer}>
             About
           </Link>
-          <div ref={dropdownRef} className={`nav-dropdown${isDropdownOpen ? ' is-open' : ''}`}>
+          <div
+            ref={dropdownRef}
+            className={`nav-dropdown${isDropdownOpen ? ' is-open' : ''}`}
+            onMouseEnter={() => setIsDropdownOpen(true)}
+            onMouseLeave={() => setIsDropdownOpen(false)}
+          >
             <div className="nav-dropdown-head">
               <Link
                 to="/services"
@@ -125,7 +139,7 @@ export default function Header() {
               </button>
             </div>
             <div className="services-subbar" aria-label="RelyPods service categories">
-              <div className="container services-subbar-inner">
+              <div className="services-subbar-inner">
                 {SERVICE_LINKS.map((item) => (
                   <Link
                     key={item.to}
