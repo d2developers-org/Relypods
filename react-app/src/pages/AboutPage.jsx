@@ -52,25 +52,30 @@ export default function AboutPage() {
           <div className="about-story-copy">
             <h2 id="story-heading">A New Brand. A Bigger Vision. Built on Experience.</h2>
             <p>
-              RelyPods is a dedicated modular construction and industrial fabrication brand from RelyPearl, established to expand our capabilities and bring a wider range of container-based and customized structural solutions under one focused identity.
+              <strong>RelyPods</strong> is a dedicated modular construction and industrial fabrication brand from <strong>RelyPearl</strong>, established to expand our capabilities and bring a wider range of container-based and customized structural solutions under one focused identity.
             </p>
             <p>
-              Our journey began with container sales, branding and promotional initiatives through RelyStudio. Building on that experience, market understanding and customer relationships, RelyPearl now introduces RelyPods as the next step in our business expansion.
+              Our journey began with container sales, branding and promotional initiatives through <strong>RelyStudio</strong>. Building on that experience, market understanding and customer relationships, <strong>RelyPearl</strong> now introduces <strong>RelyPods</strong> as the next step in our business expansion.
             </p>
             <p>
-              Today, RelyPods goes beyond conventional shipping containers. We specialize in shipping containers, customized container conversions, portable offices, modular buildings, capsule homes, commercial spaces and custom steel fabrication.
+              Today, <strong>RelyPods</strong> goes beyond conventional shipping containers. We specialize in shipping containers, customized container conversions, portable offices, modular buildings, capsule homes, commercial spaces and custom steel fabrication.
             </p>
             <p>
               From a single container to a fully customized modular structure, we combine practical engineering, functional design and quality craftsmanship to deliver solutions that meet evolving business and industrial needs.
             </p>
             <p className="story-closing">
-              Backed by RelyPearl. Built on Experience. Moving Forward with RelyPods.
+              <strong>Backed by RelyPearl. Built on Experience. Moving Forward with RelyPods.</strong>
             </p>
           </div>
 
           <figure className="story-photo">
-            <img src="/assets/images/converted-pod.jpg" alt="Custom converted RelyPods container structure" />
-            <figcaption>Think Modular. Build Smarter. A RelyPearl Brand.</figcaption>
+            <img
+              src="/assets/images/about-relypods.jpg"
+              alt="RelyPods shipping container yard and modular fabrication facility"
+            />
+            <figcaption>
+              <strong>Think Modular. Build Smarter.</strong> A <strong>RelyPearl</strong> Brand.
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -113,14 +118,16 @@ export default function AboutPage() {
         <div className="container about-grid">
           <div className="about-statement">
             <h2 id="vm-heading">RELYPODS</h2>
-            <p>Think Modular. Build Smarter. A RelyPearl Brand.</p>
+            <p>
+              <strong>Think Modular. Build Smarter.</strong>
+            </p>
           </div>
 
           <div className="about-pillars">
             <article className="pillar-block pillar-vision">
               <h3>OUR VISION</h3>
               <p>
-                To establish RelyPods as a trusted name in modular construction and industrial fabrication through innovation, quality and customer-focused solutions.
+                To establish <strong>RelyPods</strong> as a trusted name in modular construction and industrial fabrication through innovation, quality and customer-focused solutions.
               </p>
             </article>
 

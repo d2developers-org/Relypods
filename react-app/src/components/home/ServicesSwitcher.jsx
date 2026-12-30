@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import ArrowIcon from '../ArrowIcon';
 
 const CATEGORY_TABS = [
   {
@@ -213,7 +214,8 @@ export default function ServicesSwitcher() {
             </p>
           </div>
           <Link to="/services" className="btn btn-secondary">
-            All Services Overview
+            <span>All Services Overview</span>
+            <ArrowIcon />
           </Link>
         </div>
 
@@ -269,9 +271,6 @@ export default function ServicesSwitcher() {
               </div>
 
               <div className="category-actions">
-                <Link to={item.pageUrl} className="btn btn-primary" id="category-page-link">
-                  Open page
-                </Link>
                 <Link to="/contact" className="btn btn-secondary">
                   Contact us
                 </Link>

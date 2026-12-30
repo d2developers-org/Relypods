@@ -51,7 +51,7 @@ export default function Footer() {
           <p>Think Modular. Build Smarter.</p>
           <div className="footer-contact-list">
             <p className="footer-address">
-              Relypods, Pettukola Towers, 4th Floor, #190A, Poonamalle High Road, Kilpauk, Chennai – 600 010, India.
+              <strong>Relypods</strong>, Pettukola Towers, 4th Floor, #190A, Poonamalle High Road, Kilpauk, Chennai – 600 010, India.
             </p>
             <p className="footer-contact-line">
               Call: <a href="tel:+919500307824">+91 95003 07824</a>

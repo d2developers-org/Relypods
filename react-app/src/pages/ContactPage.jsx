@@ -196,7 +196,7 @@ export default function ContactPage() {
               <div className="why-card">
                 <h3>Head Office</h3>
                 <p>
-                  Relypods,
+                  <strong>Relypods</strong>,
                   <br />
                   Pettukola Towers, 4th Floor,
                   <br />
@@ -230,6 +230,11 @@ export default function ContactPage() {
           </div>
 
           <form className="contact-form" id="contact-form" onSubmit={handleSubmit}>
+            <div className="contact-form-header">
+              <h2>Send an Inquiry</h2>
+              <p>Share your container or fabrication requirements and our team will get back to you.</p>
+            </div>
+
             <div className="sr-honeypot" aria-hidden="true">
               <label htmlFor="contact-website">Website</label>
               <input

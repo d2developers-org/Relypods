@@ -117,8 +117,12 @@ export default function Header() {
           <div
             ref={dropdownRef}
             className={`nav-dropdown${isDropdownOpen ? ' is-open' : ''}`}
-            onMouseEnter={() => setIsDropdownOpen(true)}
-            onMouseLeave={() => setIsDropdownOpen(false)}
+            onMouseEnter={() => {
+              if (window.innerWidth > 820) setIsDropdownOpen(true);
+            }}
+            onMouseLeave={() => {
+              if (window.innerWidth > 820) setIsDropdownOpen(false);
+            }}
           >
             <div className="nav-dropdown-head">
               <Link

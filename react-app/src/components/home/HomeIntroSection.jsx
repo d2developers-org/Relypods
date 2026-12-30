@@ -3,11 +3,19 @@ export default function HomeIntroSection() {
     <section className="home-intro-section" aria-labelledby="home-intro-heading">
       <div className="container home-intro-grid">
         <div className="home-intro-copy">
+          <div className="hero-badge">
+            <span className="badge-bars" aria-hidden="true">
+              <i className="b-ochre"></i>
+              <i className="b-moss"></i>
+              <i className="b-white"></i>
+            </span>
+            <span>Modular Spaces. Industrial Solutions. Endless Possibilities.</span>
+          </div>
           <h2 id="home-intro-heading">
             Practical Modular Spaces &amp; Custom Industrial Fabrication
           </h2>
           <p>
-            RelyPods is a dedicated expansion brand under RelyPearl, building on the container sales and branding roots of RelyStudio. We deliver shipping containers, reefer units, specialised freight containers, capsule homes, I-capsules, and custom steel structures built for durability and fast deployment.
+            <strong>RelyPods</strong> is a dedicated expansion brand under <strong>RelyPearl</strong>, building on the container sales and branding roots of <strong>RelyStudio</strong>. We deliver shipping containers, reefer units, specialised freight containers, capsule homes, I-capsules, and custom steel structures built for durability and fast deployment.
           </p>
         </div>
 

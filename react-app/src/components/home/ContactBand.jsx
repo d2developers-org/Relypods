@@ -7,7 +7,7 @@ export default function ContactBand() {
         <div className="contact-band-copy">
           <h2 id="contact-band-heading">Contact us</h2>
           <p>
-            Relypods, Pettukola Towers, 4th Floor, #190A, Poonamalle High Road, Kilpauk, Chennai – 600 010, India.
+            <strong>Relypods</strong>, Pettukola Towers, 4th Floor, #190A, Poonamalle High Road, Kilpauk, Chennai – 600 010, India.
           </p>
           <p>
             Call: <a href="tel:+919500307824">+91 95003 07824</a>

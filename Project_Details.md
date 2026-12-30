@@ -16,7 +16,7 @@ Why Choose RelyPods?
 
 Complete Container, Modular & Steel Fabrication Solutions
 
-A. Shipping Container Sales
+A. Shipping Container
 
 High-grade new and used shipping containers for storage, logistics, and commercial use.
 • Standard & High Cube: 20FT GP, 40FT GP, and 40FT High Cube (HC) containers.

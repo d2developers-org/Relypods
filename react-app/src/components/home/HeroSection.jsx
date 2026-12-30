@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import ArrowIcon from '../ArrowIcon';
 
 const SLIDE_IMAGES = [
   '/assets/images/hero-banner-1.png',
@@ -96,34 +97,8 @@ export default function HeroSection() {
 
       <div className="container hero-grid">
         <div className="hero-copy">
-          <div className="hero-badge">
-            <span className="badge-bars" aria-hidden="true">
-              <i className="b-ochre"></i>
-              <i className="b-moss"></i>
-              <i className="b-white"></i>
-            </span>
-            <span>Modular Spaces. Industrial Solutions. Endless Possibilities.</span>
-          </div>
-
-          <h1 id="hero-heading">Practical Modular Spaces &amp; Custom Industrial Fabrication</h1>
-
-          <p className="hero-lead">
-            RelyPods is a dedicated expansion brand under RelyPearl, building on the container sales and branding roots of RelyStudio. We deliver shipping containers, reefer units, specialised freight containers, capsule homes, I-capsules, and custom steel structures built for durability and fast deployment.
-          </p>
-
-          <div className="hero-actions">
-            <Link to="/services" className="btn btn-ochre">
-              Our Services
-            </Link>
-            <Link to="/contact" className="btn btn-ghost-light">
-              Contact us
-            </Link>
-          </div>
-        </div>
-
-        <div className="hero-visual">
-          <div className="hero-slide-card" aria-live="polite">
-            <div className="slide-card-meta">
+          <div className="hero-banner-plaque" aria-live="polite">
+            <div className="slide-card-meta hero-category-row">
               <span className="slide-grade-pill" id="hero-slide-grade">
                 {activeSlide.grade}
               </span>
@@ -131,30 +106,46 @@ export default function HeroSection() {
                 {activeSlide.size}
               </span>
             </div>
-            <h2 id="hero-slide-title">{activeSlide.title}</h2>
-            <p id="hero-slide-desc">{activeSlide.desc}</p>
-            <div className="slide-card-footer">
-              <div className="slide-dots" role="tablist" aria-label="Choose featured container">
-                {HERO_SLIDES.map((slide, idx) => {
-                  const isCurrent = idx === safeSlideIndex;
-                  return (
-                    <button
-                      key={slide.dotLabel}
-                      type="button"
-                      className={`slide-dot${isCurrent ? ' is-active' : ''}`}
-                      role="tab"
-                      aria-selected={isCurrent}
-                      data-slide={idx}
-                      onClick={() => handleDotClick(idx)}
-                    >
-                      {slide.dotLabel}
-                    </button>
-                  );
-                })}
-              </div>
-              <Link to={activeSlide.to} className="slide-view-link" id="hero-slide-link">
-                {activeSlide.linkText}
+
+            <h1 id="hero-heading" className="hero-banner-title">
+              {activeSlide.title}
+            </h1>
+
+            <p className="hero-lead" id="hero-slide-desc">
+              {activeSlide.desc}
+            </p>
+
+            <div className="hero-actions">
+              <Link to={activeSlide.to} className="btn btn-ochre" id="hero-slide-link">
+                <span>{activeSlide.linkText}</span>
+                <ArrowIcon />
               </Link>
+              <Link to="/contact" className="btn btn-ghost-light">
+                Contact us
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-visual">
+          <div className="hero-banner-switcher">
+            <div className="slide-dots" role="tablist" aria-label="Choose featured banner">
+              {HERO_SLIDES.map((slide, idx) => {
+                const isCurrent = idx === safeSlideIndex;
+                return (
+                  <button
+                    key={slide.dotLabel}
+                    type="button"
+                    className={`slide-dot${isCurrent ? ' is-active' : ''}`}
+                    role="tab"
+                    aria-selected={isCurrent}
+                    data-slide={idx}
+                    onClick={() => handleDotClick(idx)}
+                  >
+                    {slide.dotLabel}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

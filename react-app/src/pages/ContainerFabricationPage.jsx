@@ -4,8 +4,8 @@ import PageBanner from '../components/PageBanner';
 
 const FABRICATION_APPLICATIONS = [
   {
-    image: '/assets/images/hero-banner-2.png',
-    alt: 'Fabricated container site office exterior and workstation interior',
+    image: '/assets/images/fab-site-office.jpg',
+    alt: 'Fabricated container site office cabin and control room with interior workstations',
     title: 'Site Offices, Cabins & Control Rooms',
     text: 'Climate-ready workspaces with insulated walls, acoustic comfort, window openings, workstations, and clean power distribution for construction sites, factories, and logistics hubs.',
   },
@@ -22,8 +22,8 @@ const FABRICATION_APPLICATIONS = [
     text: 'Heavy-duty operational bays outfitted with reinforced floors, ventilation/exhaust provisions, task lighting, and dedicated power circuits.',
   },
   {
-    image: '/assets/images/capsule-house.jpg',
-    alt: 'Modular container living unit and staff accommodation pod',
+    image: '/assets/images/fab-modular-living.jpg',
+    alt: 'Modular container living and staff accommodation unit with deck and sliding glass doors',
     title: 'Modular Living, Accommodation & Amenities',
     text: 'Compact housing pods, staff quarters, restrooms, or washroom units built for remote sites, resorts, and rapid modular expansion.',
   },

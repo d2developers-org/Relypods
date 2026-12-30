@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import ArrowIcon from '../ArrowIcon';
 
 const X_LEFT = 40;
 const X_CENTER = 244;
@@ -299,7 +300,8 @@ export default function CraneSection() {
               {craneRunning ? 'Pause animation' : 'Play animation'}
             </button>
             <Link to="/about" className="btn btn-secondary">
-              About RelyPods
+              <span>About RelyPods</span>
+              <ArrowIcon />
             </Link>
           </div>
         </div>
